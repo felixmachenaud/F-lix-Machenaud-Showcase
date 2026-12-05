@@ -149,7 +149,7 @@ export function ProductGallery({ products }: { products: ProductionShowcase[] })
             >
               {real ? (
                 <>
-                  <Image src={product.imageSrc!} alt="" fill sizes="480px" className="object-cover object-left-top" />
+                  <Image src={product.imageSrc!} alt="" fill sizes="480px" className="object-cover object-center" />
                   {/* voile clair, comme les plans translucides de la référence ; il s'efface au survol */}
                   <span className={`absolute inset-0 bg-white/15 transition-opacity duration-500 ${isHovered ? "opacity-0" : ""}`} />
                 </>
@@ -264,8 +264,8 @@ function ExpandedProduct({ opened, reduce, onClose }: { opened: Opened; reduce: 
       >
         <div className="relative min-h-0 flex-1 bg-gray-100">
           {/* Version déjà chargée par la galerie dessous, pour ne pas voir de gris pendant le déploiement */}
-          <Image src={product.imageSrc!} alt="" fill sizes="480px" className="object-cover object-top" />
-          <Image src={product.imageSrc!} alt={`Aperçu de ${product.name}`} fill sizes="1100px" className="object-cover object-top" />
+          <Image src={product.imageSrc!} alt="" fill sizes="480px" className="object-cover object-center" />
+          <Image src={product.imageSrc!} alt={`Aperçu de ${product.name}`} fill sizes="1100px" className="object-cover object-center" />
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-gray-100 px-5 py-4 sm:px-6">
           <div className="min-w-0 flex-1">

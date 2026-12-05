@@ -31,10 +31,50 @@ export type ProductionShowcase = {
 
 export const vitrineShowcases: ProductionShowcase[] = [
   {
+    id: "ange-patrimoine",
+    tagline: "Un conseil patrimonial clair, un rendez-vous en un clic",
+    name: "Ange Patrimoine",
+    href: "https://angepatrimoine.com/",
+    category: "vitrine",
+    headlineLead: "Un site ",
+    headlineItalic: "de conseil en gestion de patrimoine",
+    headlineTail:
+      " pour Ange Patrimoine, à Rennes et Vannes : rendre le conseil accessible et pousser à la prise de rendez-vous.",
+    description:
+      "Approche, solutions et avis présentés avec pédagogie, mentions réglementaires (ORIAS, CNCEF, CIF) mises en avant pour rassurer, et un bouton de prise de rendez-vous présent à chaque étape.",
+    stats: [
+      { value: "RDV", label: "Prise de contact" },
+      { value: "ORIAS", label: "Confiance" },
+      { value: "2", label: "Villes" },
+    ],
+    imageSrc: "/images/ange-patrimoine.png",
+    accentColor: "#1e3a5f",
+  },
+  {
+    id: "ac8",
+    tagline: "Des collaborations racontées comme des histoires",
+    name: "AC8",
+    href: "https://www.ac8paris.com/",
+    category: "vitrine",
+    headlineLead: "Un site ",
+    headlineItalic: "éditorial de réalisations",
+    headlineTail:
+      " pour AC8 Paris : raconter chaque collaboration entre artistes et maisons, comme celle avec les Faïenceries de Gien.",
+    description:
+      "Mise en page sobre et typographie élégante au service des projets : chaque réalisation devient un récit illustré qui valorise le savoir-faire de l’agence.",
+    stats: [
+      { value: "Récits", label: "Réalisations" },
+      { value: "Paris", label: "Agence" },
+      { value: "Éditorial", label: "Style" },
+    ],
+    imageSrc: "/images/ac8.webp",
+    accentColor: "#1f3a2e",
+  },
+  {
     id: "alexandra-gillet",
     tagline: "Une galerie qui donne envie de prendre rendez-vous",
     name: "Alexandra Gillet",
-    href: "https://alexandra-gillet-showcase.vercel.app/",
+    href: "https://alexandra-gillet-showcase.felixmachenaud2.workers.dev/",
     category: "vitrine",
     headlineLead: "Un site ",
     headlineItalic: "galerie d’œuvres d’art",
@@ -47,7 +87,7 @@ export const vitrineShowcases: ProductionShowcase[] = [
       { value: "RDV", label: "Prise de contact" },
       { value: "Studio", label: "Identité" },
     ],
-    imageSrc: "/images/agi_artiste.png",
+    imageSrc: "/images/alexandra-gillet.jpg",
     accentColor: "#111827",
   },
   {
@@ -136,6 +176,26 @@ export const logicielShowcases: ProductionShowcase[] = [
 
 export const conciergerieShowcases: ProductionShowcase[] = [
   {
+    id: "nice-place",
+    tagline: "Des séjours réservés en direct, sans commission",
+    name: "Nice Place",
+    href: "https://nice-place-preview.felixmachenaud2.workers.dev/",
+    category: "conciergerie",
+    headlineLead: "Un site de ",
+    headlineItalic: "réservation directe",
+    headlineTail:
+      " pour Nice Place : des appartements choisis à Nice, réservés en ligne sans passer par les plateformes.",
+    description:
+      "Prix et disponibilités à jour, paiement sécurisé et réservation en ligne, avec une version anglaise pour les voyageurs étrangers et une équipe joignable en un clic.",
+    stats: [
+      { value: "Direct", label: "Réservations" },
+      { value: "4,8/5", label: "Note moyenne" },
+      { value: "FR / EN", label: "Bilingue" },
+    ],
+    imageSrc: "/images/nice-place.webp",
+    accentColor: "#2563eb",
+  },
+  {
     id: "t3-bastide-st-louis",
     tagline: "Des réservations directes, sans commission",
     name: "T3 Bastide Saint-Louis",
@@ -198,7 +258,7 @@ export const conciergerieShowcases: ProductionShowcase[] = [
 ];
 
 
-/** Outils métier sans capture publique : visuel neutre (icône) sur les cartes. */
+/** Outils métier : sans capture, la carte affiche un visuel neutre (icône). */
 export const toolShowcases: ProductionShowcase[] = [
   {
     id: "outils-conciergerie",
@@ -234,15 +294,22 @@ export const toolShowcases: ProductionShowcase[] = [
   },
   {
     id: "production-rendus",
-    name: "Production de rendus",
+    name: "Atelier DLV · Production de rendus",
     category: "logiciel",
-    tagline: "Vos rendus produits et livrés plus vite",
+    tagline: "−90 % de temps sur chaque rendu",
     headlineLead: "Un outil de ",
-    headlineItalic: "production de rendus",
-    headlineTail: " pour centraliser les demandes et livrer les visuels de vos projets.",
+    headlineItalic: "production de rendus InDesign",
+    headlineTail:
+      " pour l’Atelier DLV : la proposition d’architecte mise en page automatiquement.",
     description:
-      "Les demandes, les pièces et les rendus livrés au même endroit, pour suivre chaque projet sans échanges dispersés.",
-    stats: [],
+      "Plans, croquis, perspectives et photos se glissent dans le projet : l’outil compose le rendu dans InDesign (suite Adobe) avec le cartouche du cabinet. Le temps de production d’une proposition baisse de 90 %.",
+    stats: [
+      { value: "−90 %", label: "Temps de production" },
+      { value: "InDesign", label: "Suite Adobe" },
+      { value: "Auto", label: "Mise en page" },
+    ],
+    imageSrc: "/images/atelier-dlv-rendus.png",
+    accentColor: "#3b6fe0",
   },
 ];
 
