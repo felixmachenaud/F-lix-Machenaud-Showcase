@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Compass, Play } from "lucide-react";
 import { ProductGallery } from "@/components/ProductGallery";
@@ -7,7 +6,6 @@ import LaunchButton from "@/components/ui/launch-button";
 import { LogoCloud } from "@/components/ui/logo-cloud-3";
 import { CLIENT_LOGOS } from "@/lib/clients";
 import { FaqList, KeyFigures } from "@/components/ProofBlocks";
-import { PORTRAIT_PUBLIC_PATH } from "@/lib/portrait";
 import { productionShowcases } from "@/lib/productions";
 
 const line = "border-violet-600/25"; // même violet que le quadrillage de /produits
@@ -59,19 +57,12 @@ export function LandingHome() {
         <LogoCloud logos={CLIENT_LOGOS} className="opacity-90" />
       </section>
 
-      {/* Encadré vidéo de présentation — l'image est provisoire, en attendant la vidéo */}
+      {/* Encadré vidéo de présentation — en attendant la vidéo */}
       <section aria-labelledby="video-titre" className="mx-auto mt-10 max-w-5xl px-4 sm:px-8">
         <h2 id="video-titre" className="sr-only">
           Présentation du service en vidéo
         </h2>
         <div className="relative aspect-video overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)]">
-          <Image
-            src={PORTRAIT_PUBLIC_PATH}
-            alt="Félix Machenaud, fondateur de WebSite Studio"
-            fill
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            className="object-contain object-bottom"
-          />
           <p className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-gray-900/85 px-4 py-2 text-sm font-medium text-white">
             <Play aria-hidden className="h-4 w-4 fill-white" />
             Vidéo bientôt disponible
