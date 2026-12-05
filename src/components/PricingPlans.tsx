@@ -285,10 +285,10 @@ export function PricingPlans() {
           pas à m&apos;envoyer des exemples de sites ou d&apos;outils dont vous
           aimeriez vous inspirer, ou à{" "}
           <Link
-            href="/productions"
+            href="/produits"
             className="font-semibold text-[#5b21b6] underline-offset-2 hover:underline"
           >
-            découvrir mes réalisations
+            découvrir mes produits web
           </Link>
           .
         </motion.p>

@@ -4,28 +4,27 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 const MAX_NAME = 200;
 const MAX_MESSAGE = 10_000;
+const MAX_EMAIL = 254;
+/** Corps JSON maximum accepté (nom + e-mail + message + marge). */
+const MAX_BODY_BYTES = 32_000;
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
 export async function POST(request: Request) {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
-    return NextResponse.json(
-      {
-        error:
-          "Envoi d’email non configuré. Ajoutez RESEND_API_KEY sur le serveur.",
-      },
-      { status: 503 }
-    );
+  const length = Number(request.headers.get("content-length") ?? 0);
+  if (length > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "Message trop long." }, { status: 413 });
   }
-
-  const resend = new Resend(apiKey);
 
   let body: unknown;
   try {
-    body = await request.json();
+    const text = await request.text();
+    if (text.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Message trop long." }, { status: 413 });
+    }
+    body = JSON.parse(text);
   } catch {
     return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
   }
@@ -45,7 +44,13 @@ export async function POST(request: Request) {
     email: unknown;
     message: unknown;
     privacyAccepted?: unknown;
+    website?: unknown;
   };
+
+  // Piège à robots rempli : on répond « ok » sans rien envoyer.
+  if (typeof raw.website === "string" && raw.website.trim() !== "") {
+    return NextResponse.json({ ok: true });
+  }
 
   if (raw.privacyAccepted !== true) {
     return NextResponse.json(
@@ -54,19 +59,33 @@ export async function POST(request: Request) {
     );
   }
 
-  const name = String(raw.name ?? "").trim();
+  // Retire les caractères de contrôle (retours à la ligne compris) : le nom part dans l’objet du mail.
+  const name = String(raw.name ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim();
   const email = String(raw.email ?? "").trim();
   const message = String(raw.message ?? "").trim();
 
   if (!name || name.length > MAX_NAME) {
     return NextResponse.json({ error: "Nom invalide." }, { status: 400 });
   }
-  if (!email || !isValidEmail(email)) {
+  if (!email || email.length > MAX_EMAIL || !isValidEmail(email)) {
     return NextResponse.json({ error: "Email invalide." }, { status: 400 });
   }
   if (!message || message.length > MAX_MESSAGE) {
     return NextResponse.json({ error: "Message invalide." }, { status: 400 });
   }
+
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    return NextResponse.json(
+      {
+        error:
+          "Envoi d’email non configuré. Ajoutez RESEND_API_KEY sur le serveur.",
+      },
+      { status: 503 }
+    );
+  }
+
+  const resend = new Resend(apiKey);
 
   const from =
     process.env.RESEND_FROM_EMAIL?.trim() ||

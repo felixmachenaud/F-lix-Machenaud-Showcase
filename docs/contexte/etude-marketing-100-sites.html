@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude marketing — 100 sites qui vendent des sites et des applications métier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea; --paper2:#efe9dd; --ink:#1c1b19; --muted:#6b665c; --line:#d9d1c1;
+  --accent:#d4471f; --accent2:#1f5c4a; --gold:#c9962b; --blue:#2c4f86;
+  --c1:#d4471f; --c2:#c9962b; --c3:#7a3e9d; --c4:#2c7a8a; --c5:#1f5c4a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:inherit}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:22px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+.top b{font-family:Fraunces,serif;font-weight:800}
+.top a{text-decoration:none;font-size:13.5px;color:var(--muted)}
+.top a:hover{color:var(--accent)}
+
+/* hero */
+.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(40px,6.2vw,78px);font-weight:800;margin:18px 0 18px;max-width:15ch}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:600}
+.lede{font-size:19px;max-width:62ch;color:#3a3833}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:2px solid var(--ink)}
+.kpi{padding:18px 18px 6px 0;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi .n{font-family:Fraunces,serif;font-size:56px;font-weight:800;line-height:1}
+.kpi .n small{font-size:26px}
+.kpi p{margin:8px 0 0;font-size:14px;color:#3a3833;max-width:24ch}
+
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:90px 1fr;gap:10px 24px;margin-bottom:34px}
+.sec-num{font-family:Fraunces,serif;font-size:54px;font-weight:800;color:var(--accent);line-height:.9}
+.sec-head h2{font-size:clamp(28px,3.6vw,42px)}
+.sec-head p{grid-column:2;margin:6px 0 0;color:var(--muted);max-width:70ch}
+
+/* tldr */
+.tldr{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.tl{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px 22px;position:relative}
+.tl .i{font:600 12px "IBM Plex Mono",monospace;color:var(--accent)}
+.tl h3{font-size:21px;margin:6px 0 6px}
+.tl p{margin:0;font-size:15px;color:#3a3833}
+
+/* bars */
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:28px minmax(150px,290px) 1fr 52px;align-items:center;gap:12px;font-size:14.5px}
+.bar .rk{font:500 12px "IBM Plex Mono",monospace;color:var(--muted);text-align:right}
+.bar .lb{line-height:1.25}
+.bar .lb small{display:block;color:var(--muted);font-size:12px}
+.bar .tr{height:20px;background:var(--paper2);border-radius:2px;overflow:hidden}
+.bar .fl{height:100%;background:var(--ink);border-radius:2px;transform-origin:left;animation:grow 1s ease-out both}
+.bar .v{font:600 15px "IBM Plex Mono",monospace;text-align:right}
+.card .bar{grid-template-columns:22px minmax(110px,190px) 1fr 66px;gap:10px}
+.two>div>.bars .bar{grid-template-columns:22px minmax(120px,200px) 1fr 50px}
+.bar .v{white-space:nowrap}
+.bar.hot .fl{background:var(--accent)}
+.bar.mid .fl{background:#8b8478}
+.bar.low .fl{background:#c5bcab}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px}
+.card h3{font-size:22px;margin-bottom:14px}
+.note{font-size:13.5px;color:var(--muted);margin-top:14px}
+.callout{border-left:4px solid var(--accent);background:#fff;padding:18px 22px;margin:28px 0 0;font-size:16.5px}
+.callout b{color:var(--accent)}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:8px}
+.fb{flex:1 1 150px;background:var(--ink);color:var(--paper);padding:16px;border-radius:4px}
+.fb .t{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#e8a58f}
+.fb p{margin:6px 0 0;font-size:14.5px}
+.plus{align-self:center;font:800 24px Fraunces,serif;color:var(--accent)}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.q{background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:4px;font-size:14px}
+.q b{font-family:Fraunces,serif;font-size:17px;display:block;line-height:1.25;margin-bottom:6px;font-weight:600}
+.q span{font:500 11.5px "IBM Plex Mono",monospace;color:var(--muted)}
+
+/* nav mock */
+.navmock{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 20px;font-size:14px;margin-top:10px}
+.navmock .logo{font-family:Fraunces,serif;font-weight:800;font-size:18px}
+.navmock .sp{flex:1}
+.navmock .btn{background:var(--ink);color:#fff;padding:8px 14px;border-radius:5px;font-weight:600}
+.navmock .ghost{border:1px solid var(--ink);padding:7px 13px;border-radius:5px}
+.navmock .chev::after{content:" ▾";color:var(--muted);font-size:11px}
+
+/* trust distribution */
+.dist{display:flex;align-items:flex-end;gap:8px;height:200px;margin-top:18px;border-bottom:2px solid var(--ink);padding:0 4px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col .b{width:100%;background:var(--accent2);border-radius:3px 3px 0 0;animation:rise 1s ease-out both;transform-origin:bottom}
+.col .b.pk{background:var(--accent)}
+.col .c{font:600 13px "IBM Plex Mono",monospace;margin-bottom:4px}
+.xl{display:flex;gap:8px;padding:6px 4px 0}
+.xl span{flex:1;text-align:center;font:500 12px "IBM Plex Mono",monospace;color:var(--muted)}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* anatomy */
+.anat{display:grid;grid-template-columns:320px 1fr;gap:36px;align-items:start}
+.phone{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:10px;position:sticky;top:70px}
+.blk{border-radius:4px;margin-bottom:6px;padding:8px 10px;font-size:12.5px;font-weight:600;color:#fff;display:flex;justify-content:space-between}
+.blk span{font:500 11px "IBM Plex Mono",monospace;opacity:.85}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:0 0 18px 52px;position:relative;border-left:2px solid var(--line);margin-left:16px}
+.steps li::before{content:counter(s);position:absolute;left:-17px;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 14px "IBM Plex Mono",monospace}
+.steps li:last-child{border-left-color:transparent}
+.steps h3{font-size:19px;margin-bottom:4px}
+.steps p{margin:0;font-size:14.5px;color:#3a3833}
+
+/* heatmap */
+.heat{width:100%;border-collapse:collapse;font-size:14px}
+.heat th,.heat td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center}
+.heat th{font:500 11.5px "IBM Plex Mono",monospace;color:var(--muted);vertical-align:bottom}
+.heat td:first-child,.heat th:first-child{text-align:left}
+.heat td.h{font:600 13.5px "IBM Plex Mono",monospace}
+.scroll{overflow-x:auto}
+
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.idea{background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;flex-direction:column}
+.idea .who{font:500 11.5px "IBM Plex Mono",monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.idea h3{font-size:18.5px;margin:6px 0 8px}
+.idea p{margin:0;font-size:14px;color:#3a3833}
+.idea .why{margin-top:auto;padding-top:10px;font-size:13px;color:var(--accent2);font-weight:600}
+
+/* checklist */
+.check{columns:2;column-gap:40px;padding:0;list-style:none;margin:0}
+.check li{break-inside:avoid;padding:10px 0 10px 34px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}
+.check li::before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--accent2);color:#fff;font-size:13px;display:grid;place-items:center}
+.check li b{display:block}
+.check li small{color:var(--muted)}
+
+/* table */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools input{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;font:inherit;background:#fff}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table.sites{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.sites th{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;text-align:left;padding:9px 8px;font-weight:500;font-size:12px;cursor:pointer;white-space:nowrap}
+table.sites td{padding:8px;border-bottom:1px solid var(--paper2);vertical-align:top}
+table.sites td.n{text-align:center;font-family:"IBM Plex Mono",monospace}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.yes{color:var(--accent2);font-weight:700}
+.no{color:#c5bcab}
+.tbox{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+
+footer{padding:40px 0 70px;color:var(--muted);font-size:13.5px}
+footer h3{color:var(--ink);font-size:20px;margin-bottom:10px}
+
+@media (max-width:860px){
+  .kpis{grid-template-columns:1fr 1fr}.kpi{border-right:0;border-bottom:1px solid var(--line)}
+  .tldr,.two,.quotes,.ideas,.anat{grid-template-columns:1fr}
+  .check{columns:1}.sec-head{grid-template-columns:1fr}.sec-head p{grid-column:1}
+  .phone{position:static}
+  .bar{grid-template-columns:22px 130px 1fr 44px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <b>Étude · 100 sites</b>
+  <a href="#resume">L'essentiel</a><a href="#classement">Classement</a><a href="#accroche">Accroche</a><a href="#cta">CTA</a><a href="#pages">Pages & menus</a><a href="#confiance">Confiance</a><a href="#attention">Attention</a><a href="#anatomie">Anatomie</a><a href="#segments">Par segment</a><a href="#idees">Bonnes idées</a><a href="#checklist">Checklist</a><a href="#annexe">Les 100 sites</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Étude marketing digitale · décembre 2026</div>
+  <h1>Comment vendent ceux qui <em>vendent des sites</em> et des applications</h1>
+  <p class="lede">Nous avons visité en navigateur réel la page d'accueil de 100 plateformes parmi les plus connues du marché (Wix, Shopify, Webflow, Bubble, Lovable, Power Apps, OutSystems…) et relevé, site par site, leur accroche, leurs boutons d'action, leur menu, leurs pages et tout ce qui sert à rassurer et à retenir le visiteur. Voici ce qu'ils ont en commun — et ce qui mérite d'être copié.</p>
+  <div class="meta"><span>📅 Relevé du 5 décembre 2026</span><span>🌐 100 pages d'accueil analysées</span><span>🧭 5 segments de marché</span><span>🔎 29 critères mesurés par site</span></div>
+  <div class="kpis">
+    <div class="kpi"><div class="n">91<small>%</small></div><p>parlent d'intelligence artificielle sur leur page d'accueil</p></div>
+    <div class="kpi"><div class="n">83<small>%</small></div><p>mettent en avant le mot « gratuit » (offre, essai ou plan)</p></div>
+    <div class="kpi"><div class="n">7</div><p>mots : longueur médiane du grand titre (H1)</p></div>
+    <div class="kpi"><div class="n">9</div><p>sections en médiane sur une page d'accueil (≈ 950 mots)</p></div>
+  </div>
+</div></header>
+
+<section id="resume"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">01</div><h2>L'essentiel en 60 secondes</h2><p>Les 8 constats qui reviennent sur presque tous les sites. Si vous ne devez retenir qu'une partie de l'étude, c'est celle-ci.</p></div>
+  <div class="tldr">
+    <div class="tl"><div class="i">CONSTAT 1</div><h3>L'IA est devenue l'argument d'entrée</h3><p>91 % des sites la mentionnent et 57 % l'intègrent dès le titre ou le sous-titre. Chez les acteurs « prompt → app » (Lovable, Bolt, v0, Replit), le bouton principal est remplacé par un champ où l'on tape son idée.</p></div>
+    <div class="tl"><div class="i">CONSTAT 2</div><h3>On vend un résultat, pas un outil</h3><p>80 % des titres commencent par un verbe d'action (créer, construire, lancer) et 38 % promettent un gain business : clients, ventes, croissance. Le produit n'est presque jamais décrit techniquement au-dessus de la ligne de flottaison.</p></div>
+    <div class="tl"><div class="i">CONSTAT 3</div><h3>Le « gratuit » fait tomber la première barrière</h3><p>83 % affichent le mot gratuit et 39 % le mettent directement dans le bouton principal (« Démarrer gratuitement »). 23 % ajoutent la micro-phrase « sans carte bancaire » juste sous le bouton.</p></div>
+    <div class="tl"><div class="i">CONSTAT 4</div><h3>Un bouton principal, toujours le même</h3><p>« Commencer / Get started » est la famille de CTA n° 1 (65 % des sites). Le même bouton est répété plusieurs fois le long de la page — Wix le répète dans presque chaque section.</p></div>
+    <div class="tl"><div class="i">CONSTAT 5</div><h3>La preuve sociale est quasi obligatoire</h3><p>72 % affichent des témoignages ou histoires clients, 72 % des gros chiffres (« 300M+ sites », « 500 000 équipes »), 56 % un bandeau de logos clients. Un site affiche en moyenne 4 à 5 signaux de confiance différents.</p></div>
+    <div class="tl"><div class="i">CONSTAT 6</div><h3>Le menu tient en 5 mots</h3><p>Produit · Solutions · Ressources · Tarifs · Connexion. Le lien « Tarifs » est présent dans 60 % des menus — la transparence sur le prix est un signal de confiance, pas un frein.</p></div>
+    <div class="tl"><div class="i">CONSTAT 7</div><h3>Deux modèles de vente coexistent</h3><p>Les outils grand public poussent l'inscription immédiate (gratuit, sans carte). Les outils d'apps métier poussent la démo (63 % des acteurs low-code entreprise) et la sécurité, avec des récompenses d'analystes (Gartner, Forrester) chez 53 % d'entre eux.</p></div>
+    <div class="tl"><div class="i">CONSTAT 8</div><h3>On montre plutôt qu'on n'explique</h3><p>La moitié des pages contient au moins une vidéo, 73 % proposent des modèles prêts à l'emploi et beaucoup affichent des exemples cliquables (« Portail client », « Appli de méditation »…) pour que le visiteur se projette tout de suite.</p></div>
+  </div>
+</div></section>
+
+<section id="classement"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">02</div><h2>Le classement des dénominateurs communs</h2><p>Pourcentage des 100 pages d'accueil sur lesquelles chaque élément marketing a été détecté. Plus la barre est longue, plus c'est un standard du marché — donc quelque chose que vos visiteurs s'attendent à trouver.</p></div>
+  <div class="bars" id="rankBars"></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>Standard (≥ 70 %) — à avoir absolument</span><span><i style="background:#8b8478"></i>Courant (40–69 %) — fortement recommandé</span><span><i style="background:#c5bcab"></i>Différenciant (&lt; 40 %) — peu de concurrents le font</span></div>
+  <div class="callout"><b>À retenir :</b> le « socle » commun à presque tous les sites tient en sept éléments : IA, prix visibles, gratuit, support, modèles, intégrations, preuve sociale chiffrée. Ce qui est rare (garantie satisfait ou remboursé 6 %, prix d'analystes 16 %, chat en direct 19 %, avis notés type G2/Trustpilot 22 %) est justement ce qui peut vous démarquer.</div>
+</div></section>
+
+<section id="accroche"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">03</div><h2>L'idée principale : ce que dit le grand titre</h2><p>Nous avons classé le titre principal (H1) et sa phrase d'accompagnement des 97 sites où il a pu être lu. Un même titre peut cocher plusieurs cases.</p></div>
+  <div class="two">
+    <div><div class="bars" id="h1Bars"></div><p class="note">Longueur médiane du titre : <b>7 mots</b>. Les titres longs (plus de 12 mots) sont rares et viennent surtout d'acteurs moins connus.</p></div>
+    <div class="card">
+      <h3>La formule qui revient</h3>
+      <div class="formula">
+        <div class="fb"><div class="t">Verbe</div><p>Créez · Build · Lancez · Turn</p></div><div class="plus">+</div>
+        <div class="fb"><div class="t">Résultat</div><p>un site / une app / votre activité</p></div><div class="plus">+</div>
+        <div class="fb"><div class="t">Levier</div><p>avec l'IA · sans coder · en minutes</p></div>
+      </div>
+      <p class="note">Exemples réels : « Build an app by describing it » (FlutterFlow), « Faire un site web en quelques minutes » (Strikingly), « Build your first app in minutes » (Glide), « Créez un site web élégant sans coder » (Squarespace).</p>
+    </div>
+  </div>
+  <div class="quotes">
+    <div class="q"><b>« What will you build today? »</b><span>bolt.new · replit.com · v0.app — la question remplace la promesse</span></div>
+    <div class="q"><b>« Toute votre activité au même endroit. Et une IA qui passe à l'action. »</b><span>jimdo.com — la promesse « tout-en-un »</span></div>
+    <div class="q"><b>« Build Fast and Beautiful Websites without AI »</b><span>umso.com — le contre-pied qui se remarque</span></div>
+    <div class="q"><b>« Secure your vibe-coded apps »</b><span>retool.com — rassurer sur le risque du moment</span></div>
+    <div class="q"><b>« Faites décoller votre activité sans effort »</b><span>simplebo.fr — le bénéfice business, pas l'outil</span></div>
+    <div class="q"><b>« Earn Trust and Grow Your Business »</b><span>hocoos.com — la confiance comme promesse</span></div>
+  </div>
+</div></section>
+
+<section id="cta"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">04</div><h2>Les boutons d'action (CTA)</h2><p>Nous avons relevé tous les boutons visibles commençant par un verbe d'action, puis regroupé leur texte en familles. Le premier graphique compte les sites qui utilisent chaque famille n'importe où sur la page, le second uniquement dans la zone du titre (le tout premier bouton vu).</p></div>
+  <div class="two">
+    <div class="card"><h3>Sur l'ensemble de la page</h3><div class="bars" id="ctaBars"></div></div>
+    <div class="card"><h3>Dans le bouton principal (hero)</h3><div class="bars" id="heroBars"></div></div>
+  </div>
+  <div class="callout"><b>Le schéma gagnant :</b> un bouton plein et coloré pour l'action principale (« Commencer gratuitement »), un bouton secondaire discret pour celui qui hésite (« Voir une démo », « Voir les tarifs », « Explorer les modèles »), et juste en dessous une micro-phrase qui lève l'objection n° 1 : <i>« Sans carte bancaire »</i> (Wix), <i>« Annulez à tout moment »</i> (Squarespace), <i>« Ne payez que si ça vous plaît »</i> (Hocoos).</div>
+  <div class="quotes">
+    <div class="q"><b>Commencer gratuitement</b><span>Jimdo, Shopify, Squarespace, Durable…</span></div>
+    <div class="q"><b>Book a demo / Get a demo</b><span>OutSystems, Airtable, Appsmith, Caspio, Unqork…</span></div>
+    <div class="q"><b>Faire un devis gratuit / Faire un audit</b><span>Simplébo — l'approche « service » à la française</span></div>
+    <div class="q"><b>Build it / Upload spreadsheet</b><span>Glide — partir de ce que le client a déjà</span></div>
+    <div class="q"><b>Claim deal</b><span>Hostinger — l'urgence d'une promotion</span></div>
+    <div class="q"><b>Join 200,000+ active users</b><span>Baserow — la preuve sociale dans le bouton</span></div>
+  </div>
+</div></section>
+
+<section id="pages"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">05</div><h2>Nombre de pages et noms des pages</h2><p>Pour mesurer la taille d'un site, nous avons compté les pages distinctes du site accessibles en un clic depuis l'accueil (menu, contenu et pied de page). C'est la partie « visible » du site, celle qu'un visiteur peut réellement parcourir.</p></div>
+  <div class="two">
+    <div class="card">
+      <h3>Pages accessibles depuis l'accueil</h3>
+      <div class="bars" id="pageBars"></div>
+      <p class="note">Médiane : <b>56 pages</b> · moyenne 66 · de 10 (Carrd, très minimaliste) à 199 (IONOS). Les acteurs « apps métier entreprise » sont les plus profonds (médiane 80), les créateurs de sites les plus légers (médiane 46).</p>
+    </div>
+    <div class="card">
+      <h3>Une page d'accueil type, en chiffres</h3>
+      <div class="bars" id="pageStats"></div>
+      <p class="note">Valeurs médianes sur les 100 pages d'accueil.</p>
+    </div>
+  </div>
+  <h3 style="font-size:24px;margin:40px 0 6px">Les noms de pages qu'on retrouve dans les menus</h3>
+  <p class="note" style="margin:0 0 16px">Part des menus principaux (87 sites lisibles) qui contiennent chaque rubrique.</p>
+  <div class="bars" id="navBars"></div>
+  <p class="note" style="margin-top:22px">Le menu « moyen » du marché ressemble donc à ceci :</p>
+  <div class="navmock"><span class="logo">VotreMarque</span><span class="chev">Produit</span><span class="chev">Solutions</span><span class="chev">Ressources</span><span>Tarifs</span><span class="sp"></span><span>Connexion</span><span class="ghost">Demander une démo</span><span class="btn">Commencer gratuitement</span></div>
+  <div class="callout"><b>Dans le pied de page,</b> on retrouve presque partout les mêmes familles : Produit (fonctionnalités, modèles, tarifs), Solutions (par métier ou par secteur), Ressources (blog, guides, centre d'aide), Entreprise (à propos, carrières, presse, partenaires) et Légal. Le pied de page sert de « plan du site » et de deuxième menu pour le référencement.</div>
+</div></section>
+
+<section id="confiance"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">06</div><h2>Ce qui rassure le client</h2><p>Nous avons regardé 10 signaux de confiance et compté combien chaque site en affiche. Aucun site n'en a les dix ; les meilleurs en cumulent 7 à 9.</p></div>
+  <div class="two">
+    <div><div class="bars" id="trustBars"></div></div>
+    <div class="card">
+      <h3>Nombre de signaux de confiance par site</h3>
+      <div class="dist" id="dist"></div>
+      <div class="xl" id="distx"></div>
+      <p class="note">La majorité des sites se situent entre 3 et 6 signaux. Les plus « rassurants » de l'échantillon : Leadpages (9), Hostinger, OutSystems et GoodBarber (8), puis Duda, IONOS, Pixpa, Elementor, Kintone, Appsmith ou UI Bakery (7).</p>
+    </div>
+  </div>
+  <div class="callout"><b>Les 4 piliers de la confiance observés :</b> (1) <b>les autres l'utilisent</b> — gros chiffres, logos, témoignages ; (2) <b>je ne risque rien</b> — gratuit, sans carte, annulation à tout moment ; (3) <b>je ne serai pas seul</b> — support 24/7, communauté, FAQ ; (4) <b>mes données sont protégées</b> — sécurité, RGPD, SOC 2, surtout dans le B2B.</div>
+  <div class="quotes">
+    <div class="q"><b>« Ces entrepreneurs et créateurs nous font confiance »</b><span>squarespace.com</span></div>
+    <div class="q"><b>« Trusted by 500,000 leading teams »</b><span>airtable.com</span></div>
+    <div class="q"><b>« Ready for your security review »</b><span>tooljet.com</span></div>
+    <div class="q"><b>« Assistance 24h/24 7j/7 »</b><span>strikingly.com · squarespace.com</span></div>
+    <div class="q"><b>« +150 partenaires de confiance »</b><span>simplebo.fr</span></div>
+    <div class="q"><b>« Plus de 5 000 avis et leur nombre augmente encore »</b><span>zoho.com/creator</span></div>
+  </div>
+</div></section>
+
+<section id="attention"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">07</div><h2>Ce qui retient l'attention pendant la navigation</h2><p>Les éléments qui donnent envie de continuer à faire défiler la page plutôt que de la quitter.</p></div>
+  <div class="bars" id="attBars"></div>
+  <div class="ideas" style="margin-top:28px">
+    <div class="idea"><div class="who">Interactivité</div><h3>Le champ de saisie dans le hero</h3><p>Lovable, Bolt, v0, Replit, Base44, Bubble, GoDaddy, Zoho Creator : le visiteur tape son idée avant même de s'inscrire. Il s'investit dès la première seconde.</p></div>
+    <div class="idea"><div class="who">Projection</div><h3>Des exemples cliquables</h3><p>B12 (« Site de coaching », « Appli de notes de frais »), Adalo (« Portail client »), Thunkable (« Calculatrice », « Méditation ») : on montre le résultat avant d'expliquer l'outil.</p></div>
+    <div class="idea"><div class="who">Démonstration</div><h3>La vidéo produit en boucle</h3><p>50 % des pages intègrent au moins une vidéo, souvent muette et en lecture automatique, qui montre l'éditeur en action (Wix en compte 19 sur sa seule page d'accueil).</p></div>
+    <div class="idea"><div class="who">Rythme</div><h3>Des chiffres comme respirations</h3><p>72 % des pages ponctuent le défilement par de gros nombres : « 300M+ sites », « 90K+ créés par jour » (Wix), « 4M+ sites » (B12), « 175 pays » (Ecwid).</p></div>
+    <div class="idea"><div class="who">Comparaison</div><h3>Le tableau « nous vs eux »</h3><p>10Web se compare à Lovable, Wix et WordPress ; Appy Pie à Lovable, Bolt, Base44 et Replit. Le visiteur qui compare reste sur la page au lieu d'aller chercher ailleurs.</p></div>
+    <div class="idea"><div class="who">Relance</div><h3>La question finale</h3><p>« Prêt à attirer plus de clients ? » (Simplébo), « Ready to build something amazing? » (Bolt), « Prêt à donner vie à votre idée ? » (Lovable) : au moins 11 sites terminent par une question suivie du bouton principal.</p></div>
+  </div>
+</div></section>
+
+<section id="anatomie"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">08</div><h2>L'anatomie d'une page d'accueil qui convertit</h2><p>L'ordre des sections le plus souvent observé, reconstitué à partir des titres de section (H2) des 100 sites.</p></div>
+  <div class="anat">
+    <div class="phone">
+      <div class="blk" style="background:#1c1b19">Menu + bouton<span>toujours</span></div>
+      <div class="blk" style="background:var(--accent);height:90px;align-items:flex-start">HERO : titre + sous-titre + CTA<span>100 %</span></div>
+      <div class="blk" style="background:#8b8478">Logos / chiffres clés<span>56–72 %</span></div>
+      <div class="blk" style="background:var(--blue);height:60px;align-items:flex-start">Démo produit (vidéo / animation)<span>50 %</span></div>
+      <div class="blk" style="background:var(--c4);height:50px;align-items:flex-start">Cas d'usage / modèles<span>73 %</span></div>
+      <div class="blk" style="background:var(--c3);height:60px;align-items:flex-start">Fonctionnalités en bénéfices<span>≈ 9 blocs</span></div>
+      <div class="blk" style="background:var(--gold)">Témoignages<span>72 %</span></div>
+      <div class="blk" style="background:var(--accent2)">Sécurité / support<span>55–77 %</span></div>
+      <div class="blk" style="background:#6b665c">FAQ<span>47 %</span></div>
+      <div class="blk" style="background:var(--accent)">CTA final « Prêt à… ? »<span>répété</span></div>
+      <div class="blk" style="background:#1c1b19;height:40px;align-items:flex-start">Pied de page = plan du site<span>~56 liens</span></div>
+    </div>
+    <ol class="steps">
+      <li><h3>Le hero : 5 secondes pour convaincre</h3><p>Un titre court (7 mots), une phrase qui précise pour qui et pourquoi, un bouton plein, un bouton secondaire, une micro-réassurance. Souvent une illustration du produit ou un champ de saisie.</p></li>
+      <li><h3>« Ils nous font confiance »</h3><p>Juste sous le hero : bandeau de logos ou trois gros chiffres. C'est la première réponse à la question « est-ce sérieux ? ».</p></li>
+      <li><h3>Montrer le produit</h3><p>Vidéo courte, animation de l'éditeur ou capture interactive. On voit comment ça marche avant de lire.</p></li>
+      <li><h3>« Pour qui ? » : cas d'usage et modèles</h3><p>Le visiteur se reconnaît : restaurant, coach, boutique, portail client, appli terrain… 73 % des sites proposent des modèles prêts à l'emploi.</p></li>
+      <li><h3>Les fonctionnalités, présentées en bénéfices</h3><p>« Vendez », « Soyez trouvé sur Google », « Encaissez » plutôt que « module e-commerce », « SEO », « paiements ». Chaque bloc a souvent son propre petit bouton.</p></li>
+      <li><h3>La parole aux clients</h3><p>Témoignages avec photo, nom et entreprise, études de cas, notes G2/Capterra. Plus c'est concret (chiffres, résultat obtenu), plus c'est crédible.</p></li>
+      <li><h3>Lever les dernières peurs</h3><p>Sécurité, support humain, communauté, puis la FAQ (« Est-ce vraiment gratuit ? », « Puis-je connecter mon domaine ? »).</p></li>
+      <li><h3>Relancer et conclure</h3><p>Un dernier bloc plein écran avec une question (« Prêt à… ? ») et le même bouton qu'en haut, puis un pied de page très complet.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="segments"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">09</div><h2>Les différences selon le type d'acteur</h2><p>Le marché n'est pas homogène. Chaque case indique le pourcentage de sites du segment qui affichent l'élément. Plus la case est foncée, plus c'est fréquent.</p></div>
+  <div class="scroll"><table class="heat" id="heat"></table></div>
+  <div class="two" style="margin-top:30px">
+    <div class="card"><h3>Vendre au grand public et aux indépendants</h3><p style="margin:0;font-size:15px">Créateurs de sites et e-commerce misent sur le <b>gratuit</b> (90–100 %), l'<b>essai</b> (75 % en e-commerce), le <b>référencement Google</b> (78 % des créateurs de sites en parlent), les <b>modèles</b> et le <b>support 24/7</b>. Le parcours : je m'inscris tout seul, tout de suite.</p></div>
+    <div class="card"><h3>Vendre des applications métier aux entreprises</h3><p style="margin:0;font-size:15px">Les acteurs low-code entreprise misent sur la <b>démo</b> (63 %), le discours <b>« entreprise »</b> (95 %), les <b>récompenses d'analystes</b> (53 %), les <b>intégrations</b> et la <b>sécurité</b>. Le gratuit recule (63 %) et la mention « sans carte » disparaît presque (5 %). Le parcours : je parle à un expert.</p></div>
+  </div>
+</div></section>
+
+<section id="idees"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">10</div><h2>Les bonnes idées à copier</h2><p>Repérées pendant la visite des 100 sites. Certaines sont rares — c'est ce qui les rend efficaces.</p></div>
+  <div class="ideas">
+    <div class="idea"><div class="who">Hocoos</div><h3>« Ne payez que si ça vous plaît »</h3><p>Un champ e-mail directement dans le hero + la promesse de ne payer qu'en cas de satisfaction, puis un bandeau « Vu dans… ».</p><div class="why">→ Supprime le risque perçu</div></div>
+    <div class="idea"><div class="who">Simplébo</div><h3>Devis gratuit + audit gratuit</h3><p>Deux portes d'entrée « service » au lieu d'une inscription, adaptées à un client qui veut être accompagné. Puis « +150 partenaires de confiance ».</p><div class="why">→ Idéal pour vendre un site sur mesure</div></div>
+    <div class="idea"><div class="who">Wix</div><h3>Les chiffres collés au bouton</h3><p>« Start for free. No credit card required. » sous le bouton, puis « 300M+ sites » et « 90K+ créés chaque jour » juste en dessous.</p><div class="why">→ Preuve sociale au moment de cliquer</div></div>
+    <div class="idea"><div class="who">Jimdo</div><h3>Promettre la suite, pas le site</h3><p>« Votre site en ligne en quelques minutes. Ensuite : on vous trouve, on vous réserve, on vous paie. »</p><div class="why">→ Vend le résultat business</div></div>
+    <div class="idea"><div class="who">10Web · Appy Pie</div><h3>La comparaison assumée</h3><p>Une section « nous vs Lovable, Wix, WordPress » qui répond à la question que le visiteur se pose déjà.</p><div class="why">→ Évite qu'il parte comparer ailleurs</div></div>
+    <div class="idea"><div class="who">ToolJet · Baserow</div><h3>La preuve dans le bouton</h3><p>« 41,000+ stars on GitHub », « Join 200,000+ active users » : le chiffre devient lui-même un bouton.</p><div class="why">→ Fusionne confiance et action</div></div>
+    <div class="idea"><div class="who">Glide · 10Web</div><h3>« Partez de ce que vous avez »</h3><p>Importer un tableur, un document ou un lien existant. Le client ne part pas de zéro.</p><div class="why">→ Réduit l'effort perçu</div></div>
+    <div class="idea"><div class="who">Hostinger</div><h3>L'urgence d'une offre limitée</h3><p>Bannière promotionnelle et « Secure your deal before it's gone » en ouverture de page, avec un CTA « Claim deal ».</p><div class="why">→ Pousse à décider maintenant</div></div>
+    <div class="idea"><div class="who">Umso</div><h3>Le contre-pied</h3><p>Quand 91 % parlent d'IA, titrer « … without AI » attire immédiatement l'œil et parle à ceux que l'IA inquiète.</p><div class="why">→ Se démarquer d'un discours uniforme</div></div>
+    <div class="idea"><div class="who">Caspio · Ecwid</div><h3>Lever une objection de prix précise</h3><p>« Unlimited users on every plan » (Caspio), « Keep every penny » (Ecwid, pas de commission).</p><div class="why">→ Répond à la crainte des coûts cachés</div></div>
+    <div class="idea"><div class="who">Weebly · Strikingly</div><h3>Des humains derrière l'outil</h3><p>« Parlez à notre équipe chargée de la réussite client », « Assistance 24h/24 7j/7 », « Nos clients nous aiment ».</p><div class="why">→ Rassure les non-techniques</div></div>
+    <div class="idea"><div class="who">Retool · Xano</div><h3>Rassurer sur la peur du moment</h3><p>« Secure your vibe-coded apps », « AI builds software. Xano makes it trustworthy. » : on transforme l'inquiétude du marché en argument.</p><div class="why">→ Positionnement par la confiance</div></div>
+  </div>
+</div></section>
+
+<section id="checklist"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">11</div><h2>La checklist de la page d'accueil idéale</h2><p>Tirée des standards du marché (ce que tout le monde fait) et des différenciants (ce que peu font, mais qui marche). À utiliser pour auditer votre propre site.</p></div>
+  <ul class="check">
+    <li><b>Un titre de 5 à 9 mots, avec un verbe et un résultat</b><small>80 % des titres commencent par une action</small></li>
+    <li><b>Une phrase qui dit pour qui c'est fait</b><small>indépendants, PME, équipes, secteur…</small></li>
+    <li><b>Un seul bouton principal, répété dans la page</b><small>« Commencer » est la formule n° 1 (65 %)</small></li>
+    <li><b>Une micro-réassurance sous le bouton</b><small>sans carte, sans engagement, devis gratuit</small></li>
+    <li><b>Un bouton secondaire pour les hésitants</b><small>démo, exemples, tarifs</small></li>
+    <li><b>Des chiffres clés et/ou des logos dès le 2e écran</b><small>72 % et 56 % des sites</small></li>
+    <li><b>Une démonstration visuelle du produit</b><small>vidéo ou animation : 50 %</small></li>
+    <li><b>Des exemples et modèles par métier</b><small>73 % des sites</small></li>
+    <li><b>Des témoignages concrets avec nom et résultat</b><small>72 % des sites</small></li>
+    <li><b>Un lien « Tarifs » visible dans le menu</b><small>60 % des menus, 89 % des pages en parlent</small></li>
+    <li><b>Un support humain mis en avant</b><small>77 % mentionnent l'assistance</small></li>
+    <li><b>Une section sécurité et données</b><small>indispensable en B2B (55 % au global)</small></li>
+    <li><b>Une FAQ qui traite les objections</b><small>47 % — souvent oubliée, pourtant utile au référencement</small></li>
+    <li><b>Un CTA final sous forme de question</b><small>« Prêt à… ? »</small></li>
+    <li><b>Un différenciant rare</b><small>garantie (6 %), note G2/Trustpilot (22 %), chat en direct (19 %), comparatif</small></li>
+    <li><b>Un pied de page complet qui sert de plan du site</b><small>~ 56 pages accessibles depuis l'accueil</small></li>
+  </ul>
+</div></section>
+
+<section id="annexe"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">12</div><h2>Annexe : les 100 sites analysés</h2><p>Cliquez sur un en-tête de colonne pour trier, filtrez par segment ou cherchez un nom. « Pages » = pages distinctes accessibles depuis l'accueil ; « Confiance » = nombre de signaux de confiance détectés (sur 10).</p></div>
+  <div class="tools"><input id="q" placeholder="Rechercher un site, un titre, un bouton…"><div id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+  <div class="tbox"><table class="sites" id="tbl"><thead><tr>
+    <th data-k="s">Site</th><th data-k="c">Segment</th><th data-k="h1">Titre principal (H1)</th><th data-k="cta">Bouton principal</th><th data-k="links">Pages</th><th data-k="h2">Sections</th><th data-k="trust">Confiance</th><th data-k="ai">IA</th><th data-k="free">Gratuit</th><th data-k="demo">Démo</th><th data-k="testi">Témoign.</th>
+  </tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<footer><div class="wrap">
+  <h3>Méthode et limites</h3>
+  <p><b>Comment les données ont été collectées.</b> Chaque page d'accueil a été ouverte dans un vrai navigateur le 5 décembre 2026, entièrement déroulée, puis lue automatiquement : titre principal, sous-titre, menu, boutons, titres de section, liens internes, vidéos, images. Les éléments marketing (gratuit, témoignages, sécurité, etc.) ont été détectés par mots-clés en français et en anglais dans le texte visible de la page.</p>
+  <p><b>Le panel.</b> 100 plateformes parmi les plus connues du marché, réparties en 5 segments : créateurs de sites (41), e-commerce et tunnels de vente (12), IA générative « prompt → app » (7), apps no-code (21), low-code entreprise et apps métier (19). Plusieurs sites se sont affichés en français du fait de la géolocalisation.</p>
+  <p><b>Limites.</b> Seule la page d'accueil a été analysée (pas les pages internes ni les tarifs détaillés). « Nombre de pages » désigne les pages accessibles en un clic depuis l'accueil, pas la totalité du site (les plus gros sites ont des milliers de pages de blog, modèles ou aide). La détection par mots-clés mesure la présence d'un thème sur la page, pas son importance visuelle. Quelques pages se sont chargées partiellement (Readymag, AppSheet, Duda : titre non lu) et quelques boutons n'ont pas pu être identifiés (marqués « — »). Les chiffres sont donc à lire comme des tendances fiables à quelques points près.</p>
+</div></footer>
+
+<script>
+const DATA = {"rows": [{"s": "wix.com", "c": 1, "h1": "A website for the future you’re building", "cta": "Get Started", "links": 80, "h2": 15, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 0, "logos": 0, "rating": 0}, {"s": "squarespace.com", "c": 1, "h1": "Créez un site web élégant sans coder", "cta": "DÉMARRER GRATUITEMENT →", "links": 160, "h2": 7, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 0, "logos": 0, "rating": 0}, {"s": "webflow.com", "c": 1, "h1": "Préparez-vous pour l’avenir", "cta": "Commencer / Contacter l’équipe commerciale", "links": 18, "h2": 12, "trust": 4, "ai": 1, "free": 0, "demo": 0, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "framer.com", "c": 1, "h1": "Framer is the pro website builder with a world-class design agent", "cta": "Start with Agents", "links": 106, "h2": 7, "trust": 3, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "wordpress.com", "c": 1, "h1": "La meilleure façon de faire du WordPress", "cta": "Commencer", "links": 87, "h2": 11, "trust": 3, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "shopify.com", "c": 2, "h1": "Devenez As de l’IA", "cta": "Démarrer gratuitement / Consulter les forfaits", "links": 141, "h2": 5, "trust": 2, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "hostinger.com (builder)", "c": 1, "h1": "Drag-and-drop website builder", "cta": "Claim deal", "links": 128, "h2": 12, "trust": 8, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "godaddy.com (builder)", "c": 1, "h1": "Créateur de sites web GoDaddy", "cta": "Générer (prompt IA)", "links": 95, "h2": 11, "trust": 6, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 1, "logos": 0, "rating": 0}, {"s": "weebly.com", "c": 1, "h1": "Site Web, commerce électronique et marketing, en un seul et même endroit", "cta": "DÉMARRER", "links": 23, "h2": 9, "trust": 1, "ai": 0, "free": 0, "demo": 0, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "jimdo.com", "c": 1, "h1": "Toute votre activité au même endroit. Et une IA qui passe à l'action.", "cta": "Commencer gratuitement", "links": 45, "h2": 11, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 0, "logos": 0, "rating": 0}, {"s": "strikingly.com", "c": 1, "h1": "Faire un site web en quelques minutes", "cta": "Inscrivez-vous avec Facebook", "links": 40, "h2": 7, "trust": 2, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "duda.co", "c": 1, "h1": "(titre non détecté)", "cta": "Start free trial", "links": 67, "h2": 0, "trust": 7, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "site123.com", "c": 1, "h1": "Create a Free Website Today!", "cta": "Get started", "links": 43, "h2": 0, "trust": 3, "ai": 0, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "webnode.com", "c": 1, "h1": "Create your own website for free", "cta": "Create my website", "links": 30, "h2": 10, "trust": 6, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "ionos.com (builder)", "c": 1, "h1": "Website Builder — From idea to website in record time", "cta": "See special offer", "links": 199, "h2": 17, "trust": 7, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 0, "rating": 1}, {"s": "bigcommerce.com", "c": 2, "h1": "Get your brand ready for agentic commerce.", "cta": "Explore Agentic Commerce", "links": 92, "h2": 13, "trust": 6, "ai": 1, "free": 1, "demo": 1, "nocard": 1, "testi": 1, "logos": 1, "rating": 0}, {"s": "wix.com/studio", "c": 1, "h1": "Design with impact. Deliver at scale", "cta": "Start creating", "links": 60, "h2": 15, "trust": 3, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "durable.co", "c": 1, "h1": "The complete AI business builder", "cta": "Start for free", "links": 25, "h2": 6, "trust": 6, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "10web.io", "c": 1, "h1": "Start from whatever you have.", "cta": "Build for free", "links": 42, "h2": 7, "trust": 6, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "b12.io", "c": 1, "h1": "Whatever you're building, it's easier than ever.", "cta": "Sign up now", "links": 75, "h2": 3, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "dorik.com", "c": 1, "h1": "Build Websites with the Power of AI", "cta": "Try it Free", "links": 46, "h2": 8, "trust": 6, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "umso.com", "c": 1, "h1": "Build Fast and Beautiful Websites without AI", "cta": "Get Started", "links": 28, "h2": 5, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 1, "logos": 0, "rating": 0}, {"s": "super.so", "c": 1, "h1": "The #1 tool for turning a Notion page into a beautiful website", "cta": "Get started free", "links": 93, "h2": 13, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 0, "logos": 1, "rating": 0}, {"s": "webstudio.is", "c": 1, "h1": "Professional website builder for agents and humans", "cta": "Design with Inception AI", "links": 31, "h2": 7, "trust": 3, "ai": 1, "free": 0, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "tilda.cc", "c": 1, "h1": "Créateur de sites web intuitif", "cta": "S'inscrire", "links": 61, "h2": 10, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "mobirise.com", "c": 1, "h1": "Free website builder software", "cta": "Download for Windows / Mac", "links": 41, "h2": 19, "trust": 5, "ai": 1, "free": 1, "demo": 1, "nocard": 1, "testi": 1, "logos": 1, "rating": 0}, {"s": "pixpa.com", "c": 1, "h1": "Le créateur de sites web portfolio pour les photographes, les artistes…", "cta": "Commencez votre essai gratuit", "links": 62, "h2": 8, "trust": 7, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 1, "logos": 0, "rating": 1}, {"s": "format.com", "c": 1, "h1": "The Portfolio Builder for…", "cta": "Start Building Today", "links": 56, "h2": 22, "trust": 5, "ai": 0, "free": 1, "demo": 0, "nocard": 1, "testi": 1, "logos": 0, "rating": 0}, {"s": "bigcartel.com", "c": 2, "h1": "Hustle without the hassle", "cta": "Open your store", "links": 41, "h2": 9, "trust": 1, "ai": 0, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "ecwid.com", "c": 2, "h1": "Sell online with a platform that helps you succeed", "cta": "Get started / See pricing", "links": 145, "h2": 8, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "yola.com", "c": 1, "h1": "Create a professional, free website in minutes", "cta": "Get started", "links": 30, "h2": 15, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "webador.com", "c": 1, "h1": "Un site en or ? C'est Webador.", "cta": "Générez un site (IA)", "links": 23, "h2": 7, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 1, "rating": 0}, {"s": "e-monsite.com", "c": 1, "h1": "Créer un site internet gratuit ou professionnel", "cta": "Créer une boutique en ligne", "links": 51, "h2": 9, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "simplebo.fr", "c": 1, "h1": "Faites décoller votre activité sans effort", "cta": "Faire un devis gratuit / Faire un audit", "links": 31, "h2": 7, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 0, "rating": 1}, {"s": "elementor.com", "c": 1, "h1": "The most powerful website builder? You.", "cta": "Get started", "links": 51, "h2": 12, "trust": 7, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "elegantthemes.com (Divi)", "c": 1, "h1": "WordPress unleashed — the ultimate visual page builder", "cta": "Unlock the power of Divi / View plans", "links": 68, "h2": 4, "trust": 7, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "hubspot.com (CMS)", "c": 1, "h1": "Free CMS Tools", "cta": "Get started free / Get a demo", "links": 120, "h2": 9, "trust": 6, "ai": 1, "free": 1, "demo": 1, "nocard": 1, "testi": 1, "logos": 1, "rating": 0}, {"s": "unbounce.com", "c": 2, "h1": "Three ways to build. Zero reasons to wait.", "cta": "Start building for free", "links": 49, "h2": 9, "trust": 4, "ai": 1, "free": 1, "demo": 1, "nocard": 1, "testi": 0, "logos": 0, "rating": 0}, {"s": "leadpages.com", "c": 2, "h1": "The AI landing page builder CRO platform.", "cta": "Create a landing page", "links": 81, "h2": 14, "trust": 9, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "instapage.com", "c": 2, "h1": "#1 Landing Page Builder.", "cta": "Get started", "links": 60, "h2": 16, "trust": 6, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "landingi.com", "c": 2, "h1": "Win more campaigns with AI landing page builder", "cta": "Start free trial", "links": 65, "h2": 21, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "systeme.io", "c": 2, "h1": "Votre plateforme pour les tunnels", "cta": "Cliquez ici", "links": 38, "h2": 1, "trust": 1, "ai": 0, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "clickfunnels.com", "c": 2, "h1": "You’re one funnel away from changing the world", "cta": "Get Started / Learn More", "links": 44, "h2": 25, "trust": 1, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "kajabi.com", "c": 2, "h1": "Turn what you know into what you’re known for.", "cta": "—", "links": 37, "h2": 11, "trust": 3, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "podia.com", "c": 2, "h1": "Your courses, community, coaching, and email. All in one place.", "cta": "Start your free 14-day trial", "links": 27, "h2": 3, "trust": 4, "ai": 0, "free": 1, "demo": 1, "nocard": 1, "testi": 0, "logos": 1, "rating": 0}, {"s": "ucraft.com", "c": 1, "h1": "It All Starts With a New Website", "cta": "—", "links": 23, "h2": 7, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "weblium.com", "c": 1, "h1": "AI website builder for your business", "cta": "Create a website for free / View pricing", "links": 64, "h2": 19, "trust": 6, "ai": 1, "free": 1, "demo": 1, "nocard": 1, "testi": 1, "logos": 0, "rating": 0}, {"s": "hocoos.com", "c": 1, "h1": "Earn Trust and Grow Your Business with Hocoos AI Website Builder", "cta": "Get Your Free Website", "links": 44, "h2": 8, "trust": 1, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "relume.io", "c": 1, "h1": "Fastest AI website builder for simple marketing sites", "cta": "Generate Website / Try an example", "links": 43, "h2": 7, "trust": 5, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 0, "logos": 1, "rating": 0}, {"s": "builder.io", "c": 3, "h1": "Build software with your team and agents", "cta": "Try Builder free", "links": 52, "h2": 9, "trust": 3, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "plasmic.app", "c": 3, "h1": "The AI visual builder for your tech stack", "cta": "Get started free / Explore Plasmic AI", "links": 42, "h2": 7, "trust": 5, "ai": 1, "free": 1, "demo": 1, "nocard": 1, "testi": 1, "logos": 1, "rating": 0}, {"s": "lovable.dev", "c": 3, "h1": "Créez quelque chose avec Lovable", "cta": "Build (champ de prompt)", "links": 52, "h2": 11, "trust": 4, "ai": 1, "free": 0, "demo": 1, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "bolt.new", "c": 3, "h1": "What will you build today?", "cta": "Build now (champ de prompt)", "links": 17, "h2": 4, "trust": 3, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "v0.app", "c": 3, "h1": "What do you want to create?", "cta": "Use your ChatGPT plan in v0", "links": 114, "h2": 7, "trust": 2, "ai": 1, "free": 0, "demo": 0, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "replit.com", "c": 3, "h1": "What will you build?", "cta": "Start (champ de prompt)", "links": 43, "h2": 9, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "base44.com", "c": 3, "h1": "Every builder needs a base", "cta": "Build (champ de prompt)", "links": 52, "h2": 7, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 1, "logos": 0, "rating": 0}, {"s": "bubble.io", "c": 4, "h1": "No-code AI app builder", "cta": "Web / Mobile (champ de prompt)", "links": 46, "h2": 6, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 1, "rating": 0}, {"s": "softr.io", "c": 4, "h1": "Build what runs your business", "cta": "Start building today, it's free", "links": 170, "h2": 10, "trust": 6, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "glideapps.com", "c": 4, "h1": "Build your first app in minutes", "cta": "Build it / Upload spreadsheet", "links": 55, "h2": 8, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "adalo.com", "c": 4, "h1": "The AI No-Code App Builder", "cta": "Client Portal / Field Service (exemples)", "links": 99, "h2": 13, "trust": 6, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 1, "logos": 1, "rating": 0}, {"s": "flutterflow.io", "c": 4, "h1": "Build an app by describing it", "cta": "—", "links": 33, "h2": 12, "trust": 4, "ai": 1, "free": 0, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "draftbit.com", "c": 4, "h1": "Turn your ideas into apps with full visual control", "cta": "Start building for free / Hire an expert", "links": 50, "h2": 12, "trust": 3, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "thunkable.com", "c": 4, "h1": "Turn your idea into an app", "cta": "Calculator / Meditation (exemples)", "links": 34, "h2": 8, "trust": 3, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "power apps (microsoft.com)", "c": 5, "h1": "Power Apps", "cta": "Try for free / Take a guided tour", "links": 80, "h2": 17, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "retool.com", "c": 5, "h1": "Secure your vibe-coded apps", "cta": "Starter prompts / Import code", "links": 80, "h2": 5, "trust": 2, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "outsystems.com", "c": 5, "h1": "Own your agentic future", "cta": "Schedule demo / Start free", "links": 137, "h2": 9, "trust": 8, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "mendix.com", "c": 5, "h1": "Mendix activates your agentic enterprise", "cta": "Contact Us", "links": 107, "h2": 15, "trust": 4, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "appian.com", "c": 5, "h1": "AI automation for critical processes", "cta": "Contact Us / Explore Platform", "links": 139, "h2": 6, "trust": 6, "ai": 1, "free": 0, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "zoho.com/creator", "c": 5, "h1": "Imaginez. Créez. Lancez.", "cta": "Générer (prompt IA)", "links": 116, "h2": 8, "trust": 5, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 0, "rating": 1}, {"s": "airtable.com", "c": 5, "h1": "All your teams, all their workflows — connected in one workspace", "cta": "Get started for free / Book demo", "links": 93, "h2": 7, "trust": 4, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "quickbase.com", "c": 5, "h1": "Pave: The AI App Builder IT Will Say Yes To", "cta": "Try Pave for free / Quickbase demo", "links": 73, "h2": 3, "trust": 3, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 0, "logos": 1, "rating": 1}, {"s": "kintone.com", "c": 5, "h1": "All your team's workflows & AI in one place with Kintone", "cta": "—", "links": 59, "h2": 6, "trust": 7, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "knack.com", "c": 4, "h1": "Build secure business apps and online databases without code.", "cta": "Get Started Free", "links": 99, "h2": 10, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 1, "logos": 1, "rating": 0}, {"s": "caspio.com", "c": 4, "h1": "The AI Platform for Custom Business Applications", "cta": "Start 14-day free trial / Get a demo", "links": 89, "h2": 7, "trust": 4, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "budibase.com", "c": 5, "h1": "Modernise enterprise processes on an open-source platform you control.", "cta": "Contact sales / Get started", "links": 40, "h2": 12, "trust": 5, "ai": 1, "free": 0, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "appsmith.com", "c": 5, "h1": "Save 100s of development hours and 1000s of development dollars", "cta": "Start for free / Get a demo", "links": 52, "h2": 24, "trust": 7, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "tooljet.com", "c": 5, "h1": "Build custom business applications. Fast.", "cta": "41,000+ stars on GitHub / Build my app", "links": 77, "h2": 8, "trust": 4, "ai": 1, "free": 1, "demo": 1, "nocard": 1, "testi": 1, "logos": 0, "rating": 0}, {"s": "noloco.io", "c": 4, "h1": "The AI portal builder for teams running complex operations", "cta": "Get started", "links": 90, "h2": 23, "trust": 6, "ai": 1, "free": 1, "demo": 1, "nocard": 1, "testi": 1, "logos": 0, "rating": 1}, {"s": "weweb.io", "c": 4, "h1": "Build with AI, edit with no-code.", "cta": "Start building / Book a demo", "links": 61, "h2": 3, "trust": 3, "ai": 1, "free": 0, "demo": 1, "nocard": 0, "testi": 0, "logos": 1, "rating": 0}, {"s": "appypie.com", "c": 4, "h1": "Agentic AI App Builder: Create Fully Functional Apps from a Text Prompt", "cta": "Get Started for Free / G2 4.7/5", "links": 39, "h2": 13, "trust": 5, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 0, "rating": 1}, {"s": "buildfire.com", "c": 4, "h1": "The best mobile app platform to build, publish, and grow your app", "cta": "Get an app for your business", "links": 63, "h2": 8, "trust": 5, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "goodbarber.com", "c": 4, "h1": "The no-code Mobile App Builder. 100% native.", "cta": "Start for free / Explore Extensions", "links": 93, "h2": 14, "trust": 8, "ai": 1, "free": 1, "demo": 1, "nocard": 1, "testi": 1, "logos": 1, "rating": 0}, {"s": "bettyblocks.com", "c": 5, "h1": "Generate AI apps and agents without the lock-in", "cta": "Talk to our team / Start building", "links": 39, "h2": 10, "trust": 5, "ai": 1, "free": 0, "demo": 0, "nocard": 0, "testi": 1, "logos": 0, "rating": 0}, {"s": "creatio.com", "c": 5, "h1": "…to Build the Unlimited Enterprise", "cta": "Get a demo / Explore", "links": 99, "h2": 8, "trust": 4, "ai": 1, "free": 0, "demo": 1, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "quixy.com", "c": 5, "h1": "Build Faster, Manage Easier, Adapt Quicker with No-Code AI Platform", "cta": "See Quixy in Action / Explore Platform", "links": 92, "h2": 9, "trust": 4, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "kissflow.com", "c": 5, "h1": "Build your agentic enterprise, not just agents.", "cta": "Explore the platform / Customer stories", "links": 62, "h2": 7, "trust": 5, "ai": 1, "free": 0, "demo": 0, "nocard": 0, "testi": 1, "logos": 0, "rating": 1}, {"s": "ninox.com", "c": 4, "h1": "Software that works the way your business does", "cta": "CRM & sales / Invoicing (cas d'usage)", "links": 31, "h2": 8, "trust": 3, "ai": 1, "free": 0, "demo": 1, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "baserow.io", "c": 4, "h1": "The operational data platform for humans and AI agents", "cta": "Join 200,000+ active users / Start for free", "links": 80, "h2": 14, "trust": 6, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "xano.com", "c": 4, "h1": "One backend platform to build, run and govern AI-built software", "cta": "Start building, free / Talk to sales", "links": 67, "h2": 6, "trust": 4, "ai": 1, "free": 1, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "uibakery.io", "c": 5, "h1": "Build internal tools that are baked to scale.", "cta": "Create my app for free", "links": 46, "h2": 5, "trust": 7, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 1}, {"s": "clappia.com", "c": 4, "h1": "Digitalize processes using custom apps built without coding", "cta": "Start With The Free Plan / Talk To Sales", "links": 20, "h2": 3, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 1, "rating": 0}, {"s": "unqork.com", "c": 5, "h1": "Stop working for AI. Make AI work for you.", "cta": "Explore The Platform / Book A Demo", "links": 43, "h2": 13, "trust": 2, "ai": 1, "free": 0, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "jotform.com (apps)", "c": 4, "h1": "Create Apps with App Maker", "cta": "—", "links": 161, "h2": 12, "trust": 6, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "pega.com", "c": 5, "h1": "The future of AI isn't more agents. It's better orchestration.", "cta": "Get the report / Explore the platform", "links": 123, "h2": 11, "trust": 4, "ai": 1, "free": 0, "demo": 1, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "mozello.com", "c": 1, "h1": "Create your website or online store faster and easier than anywhere else", "cta": "Create a website / Create online store", "links": 26, "h2": 11, "trust": 4, "ai": 1, "free": 1, "demo": 0, "nocard": 1, "testi": 1, "logos": 0, "rating": 0}, {"s": "backendless.com", "c": 4, "h1": "The Power of No-Code, Now with AI Automation", "cta": "—", "links": 50, "h2": 11, "trust": 3, "ai": 1, "free": 1, "demo": 0, "nocard": 0, "testi": 1, "logos": 1, "rating": 0}, {"s": "readymag.com", "c": 1, "h1": "(page chargée partiellement)", "cta": "Sign up", "links": 10, "h2": 0, "trust": 0, "ai": 0, "free": 0, "demo": 0, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "carrd.co", "c": 1, "h1": "Carrd", "cta": "Choose a Starting Point", "links": 11, "h2": 12, "trust": 2, "ai": 0, "free": 1, "demo": 0, "nocard": 0, "testi": 0, "logos": 0, "rating": 0}, {"s": "appsheet (cloud.google.com)", "c": 4, "h1": "(titre non détecté)", "cta": "Get started", "links": 10, "h2": 23, "trust": 3, "ai": 1, "free": 0, "demo": 0, "nocard": 0, "testi": 0, "logos": 1, "rating": 0}, {"s": "zoho.com/sites", "c": 1, "h1": "Créez un site web aussi unique que votre entreprise", "cta": "Inscrivez-vous gratuitement / Demander une démo", "links": 92, "h2": 5, "trust": 4, "ai": 0, "free": 1, "demo": 1, "nocard": 1, "testi": 0, "logos": 0, "rating": 1}], "bk": [["Moins de 30", 13], ["30 à 59", 39], ["60 à 89", 22], ["90 à 119", 15], ["120 et plus", 11]]};
+const AGG = {"n":100,"cats":{"Créateurs de sites":41,"E-commerce & tunnels":12,"IA générative (prompt → app)":7,"Apps no-code":21,"Low-code entreprise / apps métier":19},"flags":{"free":83,"nocard":23,"trial":35,"demo":41,"sales":20,"testi":72,"rating":22,"logos":56,"sec":55,"ai":91,"pricing":89,"templ":73,"support":77,"refund":6,"faq":47,"award":16,"integ":73,"nocode":51,"speed":73,"seo":35,"mobile":49,"ecom":53,"collab":64,"chat":19,"enterprise":63,"community":60,"pricingOnHome":38,"bignum":72,"video":50},"flagsByCat":{"free":[90,100,71,81,63],"nocard":[32,25,29,19,5],"trial":[29,75,29,24,37],"demo":[22,50,43,52,63],"sales":[5,8,43,38,32],"testi":[66,50,100,76,84],"rating":[24,17,0,14,37],"logos":[44,50,43,86,58],"sec":[56,42,71,57,53],"ai":[85,75,100,100,100],"pricing":[93,83,86,100,74],"templ":[83,75,71,76,47],"support":[88,75,57,67,74],"refund":[12,8,0,0,0],"faq":[56,17,29,62,37],"award":[7,17,0,5,53],"integ":[61,67,100,86,79],"nocode":[37,25,29,81,74],"speed":[76,75,86,71,63],"seo":[78,8,29,0,0],"mobile":[49,33,71,67,32],"ecom":[73,92,43,29,16],"collab":[61,42,71,86,58],"chat":[17,17,0,19,32],"enterprise":[41,50,100,71,95],"community":[46,67,100,67,63],"pricingOnHome":[37,50,43,38,32]},"ctaFam":{"Commencer / Get started":65,"Gratuit (free)":54,"Essai (try)":14,"Créer / Build":47,"Démo":19,"Contact / Ventes":31,"Inscription / Sign up":17,"Voir / Explorer / En savoir plus":65,"Offres / Tarifs":13,"Télécharger":3},"heroFam":{"Commencer / Get started":48,"Gratuit (free)":39,"Essai (try)":9,"Créer / Build":25,"Démo":10,"Contact / Ventes":14,"Inscription / Sign up":7,"Voir / Explorer / En savoir plus":33,"Offres / Tarifs":9,"Télécharger":1},"navFam":{"Tarifs / Pricing":60,"Produit / Plateforme / Fonctionnalités":59,"Solutions / Cas d'usage":36,"Ressources":32,"Modèles / Templates":20,"Entreprise / Enterprise":18,"Clients / Exemples / Showcase":26,"Blog":17,"Connexion (Log in)":54,"Communauté":7,"Docs / Développeurs":5,"Partenaires / Agences":8,"Support / Aide":20,"IA":23},"h1Fam":{"Parle d'IA / d'agents":57,"Verbe d'action (créer, construire…)":80,"Promesse de rapidité":25,"Gratuit dans le titre":10,"Sans code / facile":19,"Promesse business (croissance, clients, revenus)":38,"Question au visiteur":6,"Superlatif (#1, meilleur, le plus)":9},"trustDist":{"0":1,"1":5,"2":6,"3":15,"4":25,"5":21,"6":15,"7":8,"8":3,"9":1}}
+;
+const CATS = ["Créateurs de sites","E-commerce & tunnels","IA générative (prompt → app)","Apps no-code","Low-code / apps métier"];
+const CCOL = ["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)"];
+
+function bars(el, items, opts={}){
+  const max = opts.max || 100;
+  const node = document.getElementById(el);
+  node.innerHTML = items.map((it,i)=>{
+    const v = it[1], cls = opts.tone===false ? "" : (v>=70?"hot":v>=40?"mid":"low");
+    const lbl = it[2] ? `${it[0]}<small>${it[2]}</small>` : it[0];
+    const shown = opts.unit===false ? v : v+"%";
+    return `<div class="bar ${cls}"><div class="rk">${opts.rank===false?"":i+1}</div><div class="lb">${lbl}</div><div class="tr"><div class="fl" style="width:${Math.max(1.5,100*v/max)}%;animation-delay:${i*40}ms"></div></div><div class="v">${opts.fmt?opts.fmt(v):shown}</div></div>`;
+  }).join("");
+}
+
+const F = AGG.flags;
+const rank = [
+ ["Parle d'IA / d'agents",F.ai,"assistant, génération par prompt, agents"],
+ ["Parle de prix / de tarifs",F.pricing,"lien ou mention des offres"],
+ ["Met en avant le « gratuit »",F.free,"plan gratuit, essai, démarrage gratuit"],
+ ["Mentionne le support / l'assistance",F.support,""],
+ ["Propose des modèles (templates)",F.templ,""],
+ ["Met en avant les intégrations",F.integ,"connexion à d'autres outils"],
+ ["Promet la rapidité",F.speed,"« en minutes », « instantanément »"],
+ ["Affiche des témoignages / cas clients",F.testi,""],
+ ["Affiche de gros chiffres",F.bignum,"« 300M+ », « 500 000 équipes »"],
+ ["Parle de travail en équipe",F.collab,""],
+ ["S'adresse aux entreprises (Enterprise)",F.enterprise,""],
+ ["Met en avant une communauté",F.community,"forum, Discord, experts"],
+ ["Bandeau « ils nous font confiance »",F.logos,"logos clients"],
+ ["Parle de sécurité / RGPD",F.sec,""],
+ ["Parle de vente en ligne",F.ecom,""],
+ ["Argument « sans code »",F.nocode,""],
+ ["Contient au moins une vidéo",F.video,""],
+ ["Parle de mobile / responsive",F.mobile,""],
+ ["A une FAQ",F.faq,""],
+ ["Propose une démo",F.demo,""],
+ ["Affiche des prix sur l'accueil",F.pricingOnHome,"« 9 €/mois »…"],
+ ["Propose un essai gratuit",F.trial,""],
+ ["Parle de référencement (SEO)",F.seo,""],
+ ["« Sans carte bancaire »",F.nocard,""],
+ ["Notes / avis (G2, Capterra, Trustpilot)",F.rating,""],
+ ["Bouton « Contacter les ventes »",F.sales,""],
+ ["Chat en direct",F.chat,""],
+ ["Prix / récompenses (Gartner, G2 Leader…)",F.award,""],
+ ["Garantie satisfait ou remboursé",F.refund,""]
+].sort((a,b)=>b[1]-a[1]);
+bars("rankBars", rank);
+
+bars("h1Bars", Object.entries(AGG.h1Fam).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v]));
+bars("ctaBars", Object.entries(AGG.ctaFam).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v]));
+bars("heroBars", Object.entries(AGG.heroFam).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v]));
+bars("navBars", Object.entries(AGG.navFam).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v]));
+bars("pageBars", DATA.bk.map(([k,v])=>[k+" pages",v]), {max:45, unit:false, tone:false, rank:false, fmt:v=>v+" sites"});
+bars("pageStats", [["Mots de texte",946],["Images",69],["Liens internes (pages)",56],["Titres de section (H2)",9],["Gros chiffres affichés",3],["Vidéos",1]], {max:946, unit:false, tone:false, rank:false, fmt:v=>v.toLocaleString("fr-FR")});
+// log-ish visual for stats
+(function(){ const fl=document.querySelectorAll("#pageStats .fl"); const vals=[946,69,56,9,3,1]; fl.forEach((f,i)=>f.style.width=(Math.max(4,100*Math.log10(vals[i]+1)/Math.log10(947)))+"%"); })();
+
+bars("trustBars", [
+ ["Gros chiffres d'utilisation",F.bignum,""],["Support / assistance",F.support,""],["Témoignages, cas clients",F.testi,""],
+ ["Logos clients",F.logos,""],["Sécurité, RGPD, conformité",F.sec,""],["FAQ",F.faq,""],
+ ["Sans carte bancaire",F.nocard,""],["Notes G2 / Capterra / Trustpilot",F.rating,""],["Récompenses, analystes",F.award,""],["Garantie remboursement",F.refund,""]
+].sort((a,b)=>b[1]-a[1]));
+
+bars("attBars", [
+ ["Modèles / exemples prêts à l'emploi",F.templ,"le visiteur se projette"],["Promesse de rapidité",F.speed,""],["Gros chiffres qui rythment la page",F.bignum,""],
+ ["Vidéo ou animation du produit",F.video,""],["FAQ dépliable",F.faq,""],["Prix affichés directement",F.pricingOnHome,""],["Chat en direct",F.chat,""]
+].sort((a,b)=>b[1]-a[1]));
+
+// distribution
+(function(){
+  const d=AGG.trustDist, mx=Math.max(...Object.values(d));
+  let h="",x="";
+  for(let i=0;i<=9;i++){const v=d[i]||0; h+=`<div class="col"><div class="c">${v}</div><div class="b ${i===4?'pk':''}" style="height:${100*v/mx*0.85}%;animation-delay:${i*60}ms"></div></div>`; x+=`<span>${i}</span>`;}
+  document.getElementById("dist").innerHTML=h; document.getElementById("distx").innerHTML=x;
+})();
+
+// heatmap
+(function(){
+  const rows=[["Gratuit","free"],["Sans carte bancaire","nocard"],["Essai gratuit","trial"],["Démo","demo"],["Contacter les ventes","sales"],["Témoignages","testi"],["Notes G2/Trustpilot","rating"],["Logos clients","logos"],["Sécurité","sec"],["IA","ai"],["Tarifs","pricing"],["Modèles","templ"],["Support","support"],["FAQ","faq"],["Récompenses","award"],["Intégrations","integ"],["Sans code","nocode"],["SEO","seo"],["E-commerce","ecom"],["Entreprise","enterprise"],["Chat en direct","chat"]];
+  let h=`<tr><th>Élément</th>${CATS.map((c,i)=>`<th><span class="dot" style="background:${CCOL[i]}"></span>${c}<br><span style="opacity:.7">${Object.values(AGG.cats)[i]} sites</span></th>`).join("")}</tr>`;
+  rows.forEach(([lab,k])=>{ h+=`<tr><td>${lab}</td>`+AGG.flagsByCat[k].map(v=>`<td class="h" style="background:rgba(212,71,31,${(v/100*0.85).toFixed(2)});color:${v>55?'#fff':'#1c1b19'}">${v}%</td>`).join("")+"</tr>"; });
+  document.getElementById("heat").innerHTML=h;
+})();
+
+// table
+(function(){
+  const tb=document.querySelector("#tbl tbody"); let cat=0, key="trust", dir=-1;
+  const chips=document.getElementById("chips");
+  chips.innerHTML=["Tous",...CATS].map((c,i)=>`<button class="chip ${i===0?'on':''}" data-i="${i}">${c}</button>`).join("");
+  chips.onclick=e=>{ if(!e.target.dataset.i) return; cat=+e.target.dataset.i; chips.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b===e.target)); draw(); };
+  document.getElementById("q").oninput=draw;
+  document.querySelectorAll("#tbl th").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; dir = key===k ? -dir : (["s","h1","cta","c"].includes(k)?1:-1); key=k; draw(); });
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const yn=v=>v?'<span class="yes">●</span>':'<span class="no">○</span>';
+  function draw(){
+    const q=document.getElementById("q").value.toLowerCase();
+    let r=DATA.rows.filter(x=>(!cat||x.c===cat)&&(!q||(x.s+" "+x.h1+" "+x.cta).toLowerCase().includes(q)));
+    r.sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*dir);
+    tb.innerHTML=r.map(x=>`<tr><td><b>${esc(x.s)}</b></td><td><span class="dot" style="background:${CCOL[x.c-1]}"></span>${CATS[x.c-1]}</td><td>${esc(x.h1)}</td><td>${esc(x.cta)}</td><td class="n">${x.links}</td><td class="n">${x.h2}</td><td class="n"><b>${x.trust}</b></td><td class="n">${yn(x.ai)}</td><td class="n">${yn(x.free)}</td><td class="n">${yn(x.demo)}</td><td class="n">${yn(x.testi)}</td></tr>`).join("");
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

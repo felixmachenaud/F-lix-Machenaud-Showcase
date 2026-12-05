@@ -1,58 +1,8 @@
 /**
- * Catalogue des réalisations : une source unique pour les onglets, les routes et les cartes.
+ * Catalogue « Produits Web » : une source unique pour l’accueil et la page /produits.
  */
 
 export type ProductionCategoryId = "vitrine" | "logiciel" | "conciergerie";
-
-export type ProductionCategory = {
-  id: ProductionCategoryId;
-  href: string;
-  label: string;
-  /** Libellé court pour les onglets sur petit écran */
-  shortLabel: string;
-  title: string;
-  description: string;
-};
-
-export const PRODUCTION_CATEGORIES: readonly ProductionCategory[] = [
-  {
-    id: "vitrine",
-    href: "/productions/vitrines-web",
-    label: "Vitrines web",
-    shortLabel: "Vitrines",
-    title: "Vitrines web — Nos productions — WebSite Studio",
-    description:
-      "Sites vitrine réalisés : Alexandra Gillet, Les Komplices, Lycée Hautefeuille.",
-  },
-  {
-    id: "conciergerie",
-    href: "/productions/conciergeries-lcd",
-    label: "Conciergeries & L.C.D",
-    shortLabel: "Conciergeries",
-    title: "Conciergeries & L.C.D — Nos productions — WebSite Studio",
-    description:
-      "Sites de conciergerie et locations de courte durée : T3 Bastide Saint-Louis, Pastor & Co, Welkeys.",
-  },
-  {
-    id: "logiciel",
-    href: "/productions/logiciels",
-    label: "Logiciels",
-    shortLabel: "Logiciels",
-    title: "Logiciels — Nos productions — WebSite Studio",
-    description:
-      "Logiciels et applications sur mesure : Transports Imbert, Walt Community.",
-  },
-] as const;
-
-export const DEFAULT_PRODUCTION_HREF = PRODUCTION_CATEGORIES[0].href;
-
-export function getProductionCategory(id: ProductionCategoryId) {
-  const category = PRODUCTION_CATEGORIES.find((item) => item.id === id);
-  if (!category) {
-    throw new Error(`Catégorie de production inconnue : ${id}`);
-  }
-  return category;
-}
 
 export type ProductionSite = {
   id: string;
@@ -60,31 +10,29 @@ export type ProductionSite = {
   href: string;
 };
 
-/** Carte « visuel + infos » sur /productions */
+/** Carte produit (accueil + /produits) */
 export type ProductionShowcase = {
   id: string;
   name: string;
-  /** Lien public du projet. Absent = pas encore en ligne. */
+  /** Lien public du projet. Absent = pas encore en ligne ou accès privé. */
   href?: string;
   category: ProductionCategoryId;
-  /** Phrase d’accroche : partie avant l’italique */
+  /** Bénéfice en quelques mots, sous la vignette de l’accueil */
+  tagline: string;
   headlineLead: string;
-  /** Mise en avant (serif italique) */
   headlineItalic: string;
-  /** Suite de la phrase après l’italique */
   headlineTail: string;
-  /** Paragraphe descriptif sous le titre */
   description: string;
   stats: { value: string; label: string }[];
-  /** Photo d’aperçu au-dessus du texte (fichier dans /public) */
-  imageSrc: string;
-  /** Couleur de profondeur du cadre */
+  /** Capture du projet (fichier dans /public). Absente = visuel neutre avec icône. */
+  imageSrc?: string;
   accentColor?: string;
 };
 
 export const vitrineShowcases: ProductionShowcase[] = [
   {
     id: "alexandra-gillet",
+    tagline: "Une galerie qui donne envie de prendre rendez-vous",
     name: "Alexandra Gillet",
     href: "https://alexandra-gillet-showcase.vercel.app/",
     category: "vitrine",
@@ -104,6 +52,7 @@ export const vitrineShowcases: ProductionShowcase[] = [
   },
   {
     id: "komplices",
+    tagline: "+70 % de réservations en ligne",
     name: "Les Komplices",
     href: "https://mockup-komplice.vercel.app/",
     category: "vitrine",
@@ -123,6 +72,7 @@ export const vitrineShowcases: ProductionShowcase[] = [
   },
   {
     id: "hautefeuille",
+    tagline: "Une information claire pour les familles",
     name: "Lycée Hautefeuille",
     href: "https://web-site-htf.vercel.app",
     category: "vitrine",
@@ -144,6 +94,7 @@ export const vitrineShowcases: ProductionShowcase[] = [
 export const logicielShowcases: ProductionShowcase[] = [
   {
     id: "imbert-transport",
+    tagline: "Le planning transport en quelques clics",
     name: "Imbert Transport",
     href: "https://imbert-planning-68my-9bmgbme2z-felixmachenaud2-9491s-projects.vercel.app/",
     category: "logiciel",
@@ -163,6 +114,7 @@ export const logicielShowcases: ProductionShowcase[] = [
   },
   {
     id: "walt-community",
+    tagline: "Le mentorat piloté depuis un seul espace",
     name: "Walt Community",
     href: "https://walt-community-poc.vercel.app",
     category: "logiciel",
@@ -185,6 +137,7 @@ export const logicielShowcases: ProductionShowcase[] = [
 export const conciergerieShowcases: ProductionShowcase[] = [
   {
     id: "t3-bastide-st-louis",
+    tagline: "Des réservations directes, sans commission",
     name: "T3 Bastide Saint-Louis",
     href: "https://mockup-la-bastite-carcassonne.vercel.app/",
     category: "conciergerie",
@@ -204,6 +157,7 @@ export const conciergerieShowcases: ProductionShowcase[] = [
   },
   {
     id: "pastor-co",
+    tagline: "Un parcours qui rassure et convertit",
     name: "Pastor & Co",
     href: "https://stephan-pastor-website.vercel.app/",
     category: "conciergerie",
@@ -223,6 +177,7 @@ export const conciergerieShowcases: ProductionShowcase[] = [
   },
   {
     id: "welkeys",
+    tagline: "Plus de visibilité, plus de demandes",
     name: "Welkeys",
     href: "https://www.welkeys.com",
     category: "conciergerie",
@@ -242,29 +197,71 @@ export const conciergerieShowcases: ProductionShowcase[] = [
   },
 ];
 
-export const productionShowcases: ProductionShowcase[] = [
+
+/** Outils métier sans capture publique : visuel neutre (icône) sur les cartes. */
+export const toolShowcases: ProductionShowcase[] = [
+  {
+    id: "outils-conciergerie",
+    name: "Outils pour conciergeries",
+    category: "conciergerie",
+    tagline: "Votre channel manager branché sur votre site",
+    headlineLead: "Un ",
+    headlineItalic: "panel d’administration",
+    headlineTail: " relié à votre channel manager pour piloter réservations directes et performances.",
+    description:
+      "Intégration de Beds24, Hostaway, Smoobu, Guesty ou Superhote : disponibilités et réservations synchronisées, suivi des performances au même endroit.",
+    stats: [
+      { value: "Beds24", label: "Channel manager" },
+      { value: "Direct", label: "Réservations" },
+      { value: "Admin", label: "Pilotage" },
+    ],
+  },
+  {
+    id: "espace-architecte",
+    name: "Espace projet architecte d’intérieur",
+    category: "logiciel",
+    tagline: "Le chantier partagé, validé par l’architecte",
+    headlineLead: "Un ",
+    headlineItalic: "espace de suivi de chantier",
+    headlineTail: " partagé entre l’architecte, son client et les entreprises.",
+    description:
+      "Budget, commandes et accords versionnés au même endroit. Chaque demande passe par l’architecte, qui valide avant toute transmission : moins de reprises sur le chantier.",
+    stats: [
+      { value: "3", label: "Rôles" },
+      { value: "Versions", label: "Accords" },
+      { value: "Budget", label: "Suivi" },
+    ],
+  },
+  {
+    id: "production-rendus",
+    name: "Production de rendus",
+    category: "logiciel",
+    tagline: "Vos rendus produits et livrés plus vite",
+    headlineLead: "Un outil de ",
+    headlineItalic: "production de rendus",
+    headlineTail: " pour centraliser les demandes et livrer les visuels de vos projets.",
+    description:
+      "Les demandes, les pièces et les rendus livrés au même endroit, pour suivre chaque projet sans échanges dispersés.",
+    stats: [],
+  },
+];
+
+export const siteShowcases: ProductionShowcase[] = [
   ...vitrineShowcases,
-  ...logicielShowcases,
   ...conciergerieShowcases,
+];
+
+export const softwareShowcases: ProductionShowcase[] = [
+  ...logicielShowcases,
+  ...toolShowcases,
+];
+
+export const productionShowcases: ProductionShowcase[] = [
+  ...siteShowcases,
+  ...softwareShowcases,
 ];
 
 /** Liens externes uniquement : les projets sans URL publique n’apparaissent pas ici. */
 export const productionSites: ProductionSite[] = productionShowcases.flatMap(
   ({ id, name, href }) => (href ? [{ id, name, href }] : [])
 );
-
-/** Vignettes du hero landing : une image par réalisation, dans l’ordre du catalogue. */
-export const productionHeroImages: string[] = productionShowcases.map(
-  (item) => item.imageSrc
-);
-
-/**
- * Fichiers essayés dans l’ordre (même nom, extensions courantes).
- * @deprecated conservé pour d’anciens composants éventuels
- */
-export const PRODUCTIONS_HERO_SOURCES = [
-  "/images/productions-hero.png",
-  "/images/productions-hero.jpg",
-  "/images/productions-hero.jpeg",
-  "/images/productions-hero.webp",
-] as const;

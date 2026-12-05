@@ -22,6 +22,7 @@ export function ContactForm() {
     const email = String(fd.get("email") ?? "").trim();
     const message = String(fd.get("message") ?? "").trim();
     const privacyAccepted = fd.get("privacy") === "on";
+    const website = String(fd.get("website") ?? "");
 
     if (!privacyAccepted) {
       setStatus("idle");
@@ -40,6 +41,7 @@ export function ContactForm() {
           email,
           message,
           privacyAccepted: true,
+          website,
         }),
       });
 
@@ -90,6 +92,11 @@ export function ContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
+          {/* Piège à robots : invisible pour les humains, rempli par les robots de spam */}
+          <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label htmlFor="contact-website">Site web</label>
+            <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
           <div>
             <label htmlFor="contact-name" className="sr-only">
               Nom

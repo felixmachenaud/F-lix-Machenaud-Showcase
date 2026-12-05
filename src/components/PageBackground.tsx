@@ -16,7 +16,7 @@ export function PageBackground() {
   const style =
     pathname === "/pricing"
       ? pricingLayoutBackgroundStyle
-      : pathname.startsWith("/productions")
+      : pathname.startsWith("/produits")
         ? productionsLayoutBackgroundStyle
         : { backgroundColor: "#ffffff" };
 

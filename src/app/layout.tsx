@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PageBackground } from "@/components/PageBackground";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+/** Grotesque serrée, proche de la typo « Build for what's next » (Webflow). */
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
 });
+
 
 export const metadata: Metadata = {
   title: "WebSite Studio — Félix Machenaud",
@@ -38,11 +40,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={jakarta.variable}>
+    <html lang="fr" className={interTight.variable}>
       <body className="relative flex min-h-screen min-h-[100dvh] flex-col font-body antialiased text-gray-900">
         <PageBackground />
         <Header />
-        <div className="relative z-10 flex flex-1 flex-col pt-28 sm:pt-32">
+        <div className="relative z-10 flex flex-1 flex-col pt-24 sm:pt-28">
           <div className="flex min-h-0 flex-1 flex-col">{children}</div>
           <Footer />
         </div>

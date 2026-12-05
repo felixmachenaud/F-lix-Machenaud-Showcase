@@ -1,11 +1,5 @@
-import { Poppins } from "next/font/google";
 import { LogoCloud } from "@/components/ui/logo-cloud-3";
 import { INTEGRATION_LOGOS } from "@/lib/integrations";
-
-const poppinsBold = Poppins({
-  subsets: ["latin"],
-  weight: ["700"],
-});
 
 const fadeLine =
   "h-px bg-gray-200 [mask-image:linear-gradient(to_right,transparent,black,transparent)]";
@@ -19,7 +13,7 @@ export function WorkToolsLogoRibbon() {
       <div className="mx-auto max-w-5xl">
         <h2
           id="outils-conciergerie-heading"
-          className={`${poppinsBold.className} text-center text-xl font-bold tracking-tight text-gray-900 sm:text-2xl md:text-3xl`}
+          className={`text-center text-xl font-bold tracking-tight text-gray-900 sm:text-2xl md:text-3xl`}
         >
           Intégrez vos outils
         </h2>

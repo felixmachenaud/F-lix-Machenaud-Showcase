@@ -1,0 +1,89 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/contexte/etude-marketing-100-sites.html"
+        ],
+        "createdAt": "2026-12-05T10:21:14.620Z",
+        "reason": "Claude: verbatim copy of the marketing study Félix supplied, archived as reference, not site UI"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "docs/contexte/etude-marketing-100-sites.html"
+        ],
+        "createdAt": "2026-12-05T10:21:14.631Z",
+        "reason": "Claude: verbatim copy of the marketing study Félix supplied, archived as reference, not site UI"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "docs/contexte/etude-marketing-100-sites.html"
+        ],
+        "createdAt": "2026-12-05T10:21:14.642Z",
+        "reason": "Claude: verbatim copy of the marketing study Félix supplied, archived as reference, not site UI"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/contexte/etude-marketing-100-sites.html"
+        ],
+        "createdAt": "2026-12-05T10:21:28.962Z",
+        "reason": "Claude: verbatim copy of the marketing study Félix supplied, archived as reference, not site UI"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "docs/contexte/etude-marketing-100-sites.html"
+        ],
+        "createdAt": "2026-12-05T10:21:28.974Z",
+        "reason": "Claude: verbatim copy of the marketing study Félix supplied, archived as reference, not site UI"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "docs/contexte/etude-marketing-100-sites.html"
+        ],
+        "createdAt": "2026-12-05T10:21:28.985Z",
+        "reason": "Claude: verbatim copy of the marketing study Félix supplied, archived as reference, not site UI"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "docs/contexte/etude-marketing-100-sites.html"
+        ],
+        "createdAt": "2026-12-05T10:21:28.996Z",
+        "reason": "Claude: verbatim copy of the marketing study Félix supplied, archived as reference, not site UI"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/contexte/etude-marketing-100-sites.html"
+        ],
+        "createdAt": "2026-12-05T10:21:29.006Z",
+        "reason": "Claude: verbatim copy of the marketing study Félix supplied, archived as reference, not site UI"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "src/components/ui/launch-button.tsx"
+        ],
+        "createdAt": "2026-12-05T11:02:49.023Z",
+        "reason": "user confirmed: Félix asked for the 21st launch button in violet with yellow text; the gradient is the component's own 3D style"
+      }
+    ]
+  }
+}
