@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
@@ -29,12 +29,14 @@ type Opened = {
  * Hors de l'encadré crème, chaque carte n'est qu'un schéma au trait ; elle devient la vraie capture en y entrant.
  * Survol : le défilement s'arrête, la carte survolée s'éclaircit et se lève d'1 cm, les autres se floutent. Clic : la carte se déploie au premier plan.
  */
+const noopSubscribe = () => () => {};
+
 export function ProductGallery({ products }: { products: ProductionShowcase[] }) {
   const shots = products.filter((p) => p.imageSrc);
   const [opened, setOpened] = useState<Opened | null>(null);
   const reduce = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // false au rendu serveur, true côté client : le portail attend le DOM.
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   function open(product: ProductionShowcase, el: HTMLElement) {
     const r = el.getBoundingClientRect();
@@ -52,7 +54,9 @@ export function ProductGallery({ products }: { products: ProductionShowcase[] })
   const trackRefs = useRef<(HTMLUListElement | null)[]>([]);
   const [hovered, setHovered] = useState<number | null>(null);
   const paused = useRef(false);
-  paused.current = !!opened;
+  useEffect(() => {
+    paused.current = !!opened;
+  }, [opened]);
   const hovering = useRef(false);
 
   // Défilement continu + coup d'accélérateur piloté par les premiers crans de scroll en arrivant sur la galerie.
