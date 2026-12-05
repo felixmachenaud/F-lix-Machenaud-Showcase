@@ -22,6 +22,7 @@ export const INTEGRATION_LOGOS: IntegrationLogo[] = [
     scale: 1.5,
   },
   { id: "amenitiz", src: "/images/integrations/aminitiz.png", alt: "Amenitiz" },
+  { id: "meet", src: "/images/integrations/Google_Meet-Logo.wine.png", alt: "Google Meet", scale: 1.5 },
   { id: "gmail", src: "/images/integrations/Gmail_icon_(2020).svg.png", alt: "Gmail" },
   { id: "calendly", src: "/images/integrations/logo_calendly.png", alt: "Calendly", scale: 1.6 },
   { id: "beds24", src: "/images/integrations/beds24.png", alt: "Beds24", scale: 1.5 },

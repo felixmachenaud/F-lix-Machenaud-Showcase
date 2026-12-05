@@ -1,15 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Compass, Play, Plus } from "lucide-react";
+import { Compass, Play } from "lucide-react";
 import { ProductGallery } from "@/components/ProductGallery";
 import { RotatingWord } from "@/components/ui/animated-hero";
 import LaunchButton from "@/components/ui/launch-button";
 import { LogoCloud } from "@/components/ui/logo-cloud-3";
-import { CLIENT_LOGOS, FAQ, KEY_FIGURES } from "@/lib/clients";
+import { CLIENT_LOGOS } from "@/lib/clients";
+import { FaqList, KeyFigures } from "@/components/ProofBlocks";
 import { PORTRAIT_PUBLIC_PATH } from "@/lib/portrait";
 import { productionShowcases } from "@/lib/productions";
 
-const line = "border-gray-200";
+const line = "border-violet-600/25"; // même violet que le quadrillage de /produits
 
 /**
  * Accueil, d’après docs/contexte/etude-marketing-100-sites.md (§ 8 « Anatomie ») :
@@ -80,17 +81,7 @@ export function LandingHome() {
 
       {/* Chiffres clés */}
       <section aria-label="Résultats obtenus" className="mx-auto mt-10 max-w-6xl px-4 sm:px-8">
-        <dl className={`grid border-y ${line} sm:grid-cols-3 sm:divide-x sm:divide-gray-200`}>
-          {KEY_FIGURES.map((f) => (
-            <div key={f.client} className={`border-b ${line} px-6 py-8 text-center last:border-b-0 sm:border-b-0`}>
-              <dd className="text-4xl font-bold tabular-nums tracking-tight text-gray-900 sm:text-5xl">{f.value}</dd>
-              <dt className="mt-2 text-gray-600">
-                {f.label}
-                <span className="block text-sm text-gray-500">{f.client}</span>
-              </dt>
-            </div>
-          ))}
-        </dl>
+        <KeyFigures />
       </section>
 
       {/* Produits par métier */}
@@ -108,17 +99,7 @@ export function LandingHome() {
         <h2 id="faq-titre" className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
           Questions fréquentes
         </h2>
-        <div className={`mt-8 divide-y divide-gray-200 border-y ${line}`}>
-          {FAQ.map((item) => (
-            <details key={item.q} className="group py-1">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium text-gray-900 [&::-webkit-details-marker]:hidden">
-                {item.q}
-                <Plus aria-hidden className="h-5 w-5 shrink-0 text-gray-500 transition group-open:rotate-45" />
-              </summary>
-              <p className="pb-5 pr-9 leading-relaxed text-gray-600">{item.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqList />
       </section>
     </main>
   );

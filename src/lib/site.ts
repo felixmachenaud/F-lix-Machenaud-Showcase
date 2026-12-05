@@ -23,7 +23,7 @@ export const WHITE_VIOLET_OUTLINE_SHADOW =
   "0 0 1px rgba(124,58,237,0.95), 0 1px 2px rgba(124,58,237,0.55), 1px 1px 3px rgba(124,58,237,0.5), -1px -1px 3px rgba(124,58,237,0.45), 0 2px 10px rgba(124,58,237,0.4), 0 4px 18px rgba(124,58,237,0.28)";
 
 /** Page contact — coordonnées affichées */
-export const CONTACT_EMAIL = "felixmachenaud2@gmail.com";
+export const CONTACT_EMAIL = "pro@felixtech.space";
 export const CONTACT_PHONE_TEL = "+33652017491";
 export const CONTACT_PHONE_DISPLAY = "06 52 01 74 91";
 /** À ajuster si besoin (prestation à distance / rendez-vous) */

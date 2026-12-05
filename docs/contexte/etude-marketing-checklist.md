@@ -31,3 +31,4 @@ Chaque point n'est appliqué qu'après validation de Félix. Coché = en place s
 - 05/12/2026 — étude ajoutée au contexte ; état initial de l'accueil relevé ci-dessus.
 - 05/12/2026 — accueil refait selon l'étude : hero (titre, cible, micro-réassurance) dans une grille à filets, logos clients défilants, chiffres clés, produits par métier, témoignages, FAQ.
 - 05/12/2026 — Félix retire la micro-réassurance et les témoignages de l'accueil ; ajoute un encadré vidéo sous les logos ; titre sur deux lignes avec mot tournant coloré ; header sobre noir pleine largeur.
+- 05/12/2026 — page Produits Web refaite selon l'étude : hero (titre, bouton rendez-vous + bouton maquette gratuite), chiffres clés, « pour qui ? » (site ou outil), galeries en arc sites / outils avec fiche du produit centré, bandeau des applications intégrables, déroulé en 3 étapes, FAQ, CTA final. Fond quadrillage violet en relief animé. E-mail de contact : pro@felixtech.space.

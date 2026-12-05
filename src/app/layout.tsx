@@ -41,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={interTight.variable}>
-      <body className="relative flex min-h-screen min-h-[100dvh] flex-col font-body antialiased text-gray-900">
+      <body className="relative flex min-h-screen min-h-[100dvh] flex-col overflow-x-clip font-body antialiased text-gray-900">
         <PageBackground />
         <Header />
         <div className="relative z-10 flex flex-1 flex-col pt-24 sm:pt-28">
