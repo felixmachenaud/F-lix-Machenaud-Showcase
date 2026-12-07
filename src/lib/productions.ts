@@ -217,22 +217,22 @@ export const conciergerieShowcases: ProductionShowcase[] = [
   },
   {
     id: "pastor-co",
-    tagline: "Un parcours qui rassure et convertit",
+    tagline: "Trois métiers, un seul interlocuteur",
     name: "Pastor & Co",
-    href: "https://stephan-pastor-website.vercel.app/",
+    href: "https://pastor-co-preview.felixmachenaud2.workers.dev/",
     category: "conciergerie",
-    headlineLead: "Un site de ",
-    headlineItalic: "conciergerie à Nice",
+    headlineLead: "Un site ",
+    headlineItalic: "immobilier et conciergerie à Nice",
     headlineTail:
-      " pour Pastor & Co : présenter l’immobilier, les services et le parcours d’achat ou de location.",
+      " pour Pastor & Co : estimer, vendre ou louer en courte durée, avec Stephan Pastor comme seul interlocuteur.",
     description:
-      "Vitrine claire pour découvrir les biens, les services de conciergerie et les points de contact — un parcours pensé pour rassurer et convertir les demandes.",
+      "Conciergerie, vente immobilière et hôtellerie réunies sur un même site, avec une demande d’estimation gratuite et une prise de rendez-vous accessibles à chaque étape.",
     stats: [
+      { value: "3", label: "Métiers" },
+      { value: "Estimation", label: "Prise de contact" },
       { value: "Nice", label: "Territoire" },
-      { value: "Biens", label: "Immobilier" },
-      { value: "Services", label: "Conciergerie" },
     ],
-    imageSrc: "/images/pastor-co.png",
+    imageSrc: "/images/pastor-co.jpg",
     accentColor: "#2563eb",
   },
   {
