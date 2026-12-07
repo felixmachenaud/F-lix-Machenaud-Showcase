@@ -7,6 +7,8 @@ type Props = {
   /** violet : CTA principal ; yellow : CTA secondaire, même relief enfoncé au clic. */
   tone?: "violet" | "yellow";
   icon?: LucideIcon;
+  /** sm : version compacte pour le header. */
+  size?: "md" | "sm";
 };
 
 const TONES = {
@@ -28,17 +30,19 @@ export default function LaunchButton({
   label = "Lancer mon projet",
   tone = "violet",
   icon: Icon = Zap,
+  size = "md",
 }: Props) {
   const t = TONES[tone];
+  const sm = size === "sm";
   return (
     <Link
       href={href}
       className="group/btn relative inline-block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-4"
     >
       <div className={`absolute -inset-1 rounded-xl ${t.glow} opacity-40 blur transition duration-500 group-hover/btn:opacity-75`} />
-      <div className={`relative flex items-center gap-3 rounded-xl px-8 py-4 transition-all duration-150 active:translate-y-[2px] ${t.face}`}>
-        <span className="text-lg font-bold tracking-tight">{label}</span>
-        <Icon aria-hidden className={`h-5 w-5 stroke-[1.5] ${t.icon}`} />
+      <div className={`relative flex items-center gap-3 rounded-xl ${sm ? "gap-2 px-4 py-2" : "px-8 py-4"} transition-all duration-150 active:translate-y-[2px] ${t.face}`}>
+        <span className={`${sm ? "text-sm" : "text-lg"} font-bold tracking-tight`}>{label}</span>
+        <Icon aria-hidden className={`${sm ? "h-4 w-4" : "h-5 w-5"} stroke-[1.5] ${t.icon}`} />
       </div>
     </Link>
   );

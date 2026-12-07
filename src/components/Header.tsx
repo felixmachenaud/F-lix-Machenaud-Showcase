@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { LogIn } from "lucide-react";
+import LaunchButton from "@/components/ui/launch-button";
+import { CLIENT_SPACE_URL } from "@/lib/site";
 
 const navItems = [
   { href: "/", label: "Accueil" },
@@ -73,12 +76,8 @@ export function Header() {
             <Link href="/contact" className={`${navLink} font-medium !text-gray-900`}>
               Contact
             </Link>
-            <Link
-              href="/rendez-vous"
-              className="rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-black"
-            >
-              Lancer mon projet
-            </Link>
+            <LaunchButton size="sm" tone="yellow" />
+            <LaunchButton size="sm" href={CLIENT_SPACE_URL} label="Log in" icon={LogIn} />
           </div>
 
           <button
@@ -121,9 +120,12 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <Link href="/rendez-vous" onClick={close} className="mt-4 rounded-lg bg-gray-900 px-6 py-3.5 text-center font-semibold text-white">
+            <Link href="/rendez-vous" onClick={close} className="mt-4 rounded-lg bg-yellow-300 px-6 py-3.5 text-center font-semibold text-violet-700">
               Lancer mon projet
             </Link>
+            <a href={CLIENT_SPACE_URL} onClick={close} className="mt-2 rounded-lg bg-violet-600 px-6 py-3.5 text-center font-semibold text-yellow-300">
+              Log in
+            </a>
           </div>
         </nav>
       </div>

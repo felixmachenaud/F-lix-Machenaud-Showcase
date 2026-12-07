@@ -28,3 +28,6 @@ export const CONTACT_PHONE_TEL = "+33652017491";
 export const CONTACT_PHONE_DISPLAY = "06 52 01 74 91";
 /** À ajuster si besoin (prestation à distance / rendez-vous) */
 export const CONTACT_ADDRESS = "France — sur rendez-vous";
+
+/** Espace client : la connexion par PIN se fait uniquement dans l’appli pro, jamais sur la vitrine. */
+export const CLIENT_SPACE_URL = "https://wss-pro-app.felixmachenaud2.workers.dev/";
