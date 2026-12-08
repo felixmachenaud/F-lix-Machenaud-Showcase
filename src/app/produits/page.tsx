@@ -2,6 +2,7 @@ import { ArrowDown, Globe, MessageCircle, PenLine, Wrench, type LucideIcon } fro
 import { ProductArc } from "@/components/ProductArc";
 import { FaqList, KeyFigures } from "@/components/ProofBlocks";
 import LaunchButton from "@/components/ui/launch-button";
+import { PerspectiveGallery } from "@/components/ui/perspective-gallery";
 import { WorkToolsLogoRibbon } from "@/components/WorkToolsLogoRibbon";
 import { siteShowcases, softwareShowcases, type ProductionShowcase } from "@/lib/productions";
 
@@ -44,11 +45,14 @@ function Section({
   title,
   products,
   cta,
+  perspective = false,
 }: {
   id: string;
   title: string;
   products: ProductionShowcase[];
   cta: { href: string; label: string; icon: LucideIcon };
+  /** Outils métier : bande en perspective avec la description de chaque outil. */
+  perspective?: boolean;
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="mt-20 scroll-mt-32 sm:mt-28">
@@ -60,7 +64,11 @@ function Section({
           <LaunchButton tone="yellow" {...cta} />
         </div>
       </div>
-      <ProductArc products={products} label={title} />
+      {perspective ? (
+        <PerspectiveGallery items={products} label={title} className="mt-6" />
+      ) : (
+        <ProductArc products={products} label={title} />
+      )}
     </section>
   );
 }
@@ -119,6 +127,7 @@ export default function ProduitsPage() {
         id="logiciels"
         title="Des outils métier qui vous font gagner du temps"
         products={softwareShowcases}
+        perspective
         cta={{ href: "/rendez-vous", label: "Exposer ma problématique", icon: MessageCircle }}
       />
 

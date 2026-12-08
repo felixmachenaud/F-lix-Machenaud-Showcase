@@ -31,7 +31,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { href: "/produits#sites", label: "Sites vitrine" },
       { href: "/produits#t3-bastide-st-louis", label: "Conciergeries & L.C.D" },
       { href: "/produits#logiciels", label: "Logiciels métier" },
-      { href: "/produits#espace-architecte", label: "Architectes d’intérieur" },
+      { href: "/produits#ws-archi", label: "Architectes d’intérieur" },
     ],
   },
   {
