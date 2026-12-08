@@ -192,7 +192,7 @@ export const conciergerieShowcases: ProductionShowcase[] = [
       { value: "4,8/5", label: "Note moyenne" },
       { value: "FR / EN", label: "Bilingue" },
     ],
-    imageSrc: "/images/nice-place.webp",
+    imageSrc: "/images/nice-place.jpg",
     accentColor: "#2563eb",
   },
   {
