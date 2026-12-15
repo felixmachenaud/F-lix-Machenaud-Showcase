@@ -74,7 +74,7 @@ export const vitrineShowcases: ProductionShowcase[] = [
     id: "alexandra-gillet",
     tagline: "Une galerie qui donne envie de prendre rendez-vous",
     name: "Alexandra Gillet",
-    href: "https://alexandra-gillet-showcase.felixmachenaud2.workers.dev/",
+    href: "https://agi-lesmerveilleuses.com",
     category: "vitrine",
     headlineLead: "Un site ",
     headlineItalic: "galerie d’œuvres d’art",
@@ -87,7 +87,7 @@ export const vitrineShowcases: ProductionShowcase[] = [
       { value: "RDV", label: "Prise de contact" },
       { value: "Studio", label: "Identité" },
     ],
-    imageSrc: "/images/alexandra-gillet.jpg",
+    imageSrc: "/images/agi-les-merveilleuses.jpg",
     accentColor: "#111827",
   },
   {
