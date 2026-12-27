@@ -49,7 +49,7 @@ export function ProductArc({ products, label }: { products: ProductionShowcase[]
         items={items}
         className="ml-[calc(50%-50vw)] w-screen"
         labels={false}
-        heightClassName="h-[min(52svh,480px)]"
+        heightClassName="h-[21rem] sm:h-[min(65svh,601px)]"
         onActiveChange={setActive}
         apiRef={api}
         cursor={

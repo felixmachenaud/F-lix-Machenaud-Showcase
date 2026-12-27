@@ -20,6 +20,8 @@ Site vitrine pour **WebSite Studio** : présentation des services, tarifs, produ
 | `/productions/vitrines-web` | Réalisations — vitrines |
 | `/productions/conciergeries-lcd` | Réalisations — conciergeries & LCD |
 | `/productions/logiciels` | Réalisations — logiciels |
+| `/produits` | Sites vitrines |
+| `/applications-sur-mesure` | Applications métier (WS.Archi, WS.Transport) |
 | `/a-propos` | À propos |
 | `/rendez-vous` | Lien Calendly |
 | `/contact` | Coordonnées + formulaire |

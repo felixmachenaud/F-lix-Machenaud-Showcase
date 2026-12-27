@@ -14,7 +14,7 @@ Chaque point n'est appliqué qu'après validation de Félix. Coché = en place s
 - [~] Une démonstration visuelle du produit — rangée de captures + encadré vidéo de présentation (vidéo à fournir par Félix)
 - [x] Des exemples par métier — rangée de produits (vitrine, conciergerie, logiciel)
 - [ ] Des témoignages concrets avec nom et résultat — section retirée de l'accueil à la demande de Félix (05/12/2026)
-- [x] Un lien « Tarifs » visible dans le menu
+- [ ] Un lien « Tarifs » visible dans le menu — déplacé dans le pied de page à la demande de Félix (25/12/2026)
 - [ ] Un support humain mis en avant
 - [ ] Une section sécurité et données (B2B)
 - [x] Une FAQ qui traite les objections — prix, délais, non-technique, propriété, intégrations (faits tirés des CGV et des tarifs)
@@ -32,3 +32,4 @@ Chaque point n'est appliqué qu'après validation de Félix. Coché = en place s
 - 05/12/2026 — accueil refait selon l'étude : hero (titre, cible, micro-réassurance) dans une grille à filets, logos clients défilants, chiffres clés, produits par métier, témoignages, FAQ.
 - 05/12/2026 — Félix retire la micro-réassurance et les témoignages de l'accueil ; ajoute un encadré vidéo sous les logos ; titre sur deux lignes avec mot tournant coloré ; header sobre noir pleine largeur.
 - 05/12/2026 — page Produits Web refaite selon l'étude : hero (titre, bouton rendez-vous + bouton maquette gratuite), chiffres clés, « pour qui ? » (site ou outil), galeries en arc sites / outils avec fiche du produit centré, bandeau des applications intégrables, déroulé en 3 étapes, FAQ, CTA final. Fond quadrillage violet en relief animé. E-mail de contact : pro@felixtech.space.
+- 25/12/2026 — « Produits Web » devient « Sites vitrines » (sites uniquement, cadres +70 %) ; nouvelle page « Applications sur mesure » (WS.Archi, WS.Transport) ; Walt retiré des produits ; Tarifs et À propos seulement dans le pied de page.

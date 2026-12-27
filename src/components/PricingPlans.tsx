@@ -288,7 +288,14 @@ export function PricingPlans() {
             href="/produits"
             className="font-semibold text-[#5b21b6] underline-offset-2 hover:underline"
           >
-            découvrir mes produits web
+            découvrir mes sites vitrines
+          </Link>{" "}
+          et mes{" "}
+          <Link
+            href="/applications-sur-mesure"
+            className="font-semibold text-[#5b21b6] underline-offset-2 hover:underline"
+          >
+            applications sur mesure
           </Link>
           .
         </motion.p>
