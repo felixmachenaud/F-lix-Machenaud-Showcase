@@ -9,9 +9,8 @@ import { CLIENT_SPACE_URL } from "@/lib/site";
 
 const navItems = [
   { href: "/", label: "Accueil" },
-  { href: "/produits", label: "Produits Web" },
-  { href: "/pricing", label: "Tarifs" },
-  { href: "/a-propos", label: "À propos" },
+  { href: "/produits", label: "Sites vitrines" },
+  { href: "/applications-sur-mesure", label: "Applications sur mesure" },
 ] as const;
 
 /** Lien sobre : au survol le texte fonce et un trait se dessine de gauche à droite dessous. */
@@ -59,7 +58,7 @@ export function Header() {
             WebSite Studio
           </Link>
 
-          <nav className="hidden flex-1 items-center gap-9 md:flex" aria-label="Navigation principale">
+          <nav className="hidden flex-1 items-center gap-6 lg:flex xl:gap-9" aria-label="Navigation principale">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -72,7 +71,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="ml-auto hidden items-center gap-6 md:flex">
+          <div className="ml-auto hidden items-center gap-6 lg:flex">
             <Link href="/contact" className={`${navLink} font-medium !text-gray-900`}>
               Contact
             </Link>
@@ -82,7 +81,7 @@ export function Header() {
 
           <button
             type="button"
-            className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-lg border border-gray-200 md:hidden"
+            className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-lg border border-gray-200 lg:hidden"
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
             aria-controls={panelId}
@@ -95,7 +94,7 @@ export function Header() {
 
       <div
         id={panelId}
-        className={`fixed inset-0 z-40 md:hidden ${menuOpen ? "visible" : "pointer-events-none invisible"}`}
+        className={`fixed inset-0 z-40 lg:hidden ${menuOpen ? "visible" : "pointer-events-none invisible"}`}
         aria-hidden={!menuOpen}
       >
         <button

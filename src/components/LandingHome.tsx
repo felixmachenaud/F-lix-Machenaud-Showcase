@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Compass, Play } from "lucide-react";
 import { ProductGallery } from "@/components/ProductGallery";
 import { RotatingWord } from "@/components/ui/animated-hero";
+import { HeroGrid } from "@/components/ui/hero-grid";
 import LaunchButton from "@/components/ui/launch-button";
 import { LogoCloud } from "@/components/ui/logo-cloud-3";
 import { CLIENT_LOGOS } from "@/lib/clients";
@@ -17,40 +18,27 @@ const line = "border-violet-600/25"; // même violet que le quadrillage de /prod
 export function LandingHome() {
   return (
     <main className="pb-6">
-      {/* Hero : grille 3×3 à filets fins (référence : capture 404), titre qui déborde de la case centrale */}
-      <section className="grid grid-cols-[1rem_minmax(0,1fr)_1rem] grid-rows-[3rem_auto_3rem] sm:grid-cols-[minmax(2rem,1fr)_minmax(0,46rem)_minmax(2rem,1fr)] sm:grid-rows-[5rem_auto_5rem]">
-        <div className={`border-b ${line}`} />
-        <div className={`border-x border-b ${line}`} />
-        <div className={`border-b ${line}`} />
-
-        <div className="col-start-1 row-start-2" />
-        <div className={`col-start-2 row-start-2 border-x ${line}`} />
-        <div className="col-start-3 row-start-2" />
-        <div className="relative z-10 col-span-full row-start-2 px-4 py-14 text-center sm:py-20">
-          <h1 className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] text-gray-900 sm:text-[min(5.6vw,6rem)]">
-            <span className="block sm:whitespace-nowrap">Lancez le site qui vous apporte</span>
-            <RotatingWord />
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-pretty text-lg leading-relaxed text-gray-600 sm:text-xl">
-            Sites web et logiciels métier sur mesure, pour les conciergeries, les architectes
-            d’intérieur, les commerces et les PME.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <LaunchButton />
-            <Link
-              href="/produits"
-              className="inline-flex min-h-[3.25rem] items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 text-lg font-medium tracking-tight text-gray-900 transition hover:border-gray-300 hover:bg-gray-50"
-            >
-              <Compass aria-hidden className="h-5 w-5 stroke-[1.75]" />
-              Voir les produits
-            </Link>
-          </div>
+      {/* Hero : grille 3×3 à filets fins, titre qui déborde de la case centrale */}
+      <HeroGrid line={line} rows="grid-rows-[3rem_auto_3rem] sm:grid-rows-[5rem_auto_5rem]">
+        <h1 className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] text-gray-900 sm:text-[min(5.6vw,6rem)]">
+          <span className="block sm:whitespace-nowrap">Lancez le site qui vous apporte</span>
+          <RotatingWord />
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-pretty text-lg leading-relaxed text-gray-600 sm:text-xl">
+          Sites web et logiciels métier sur mesure, pour les conciergeries, les architectes
+          d’intérieur, les commerces et les PME.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <LaunchButton />
+          <Link
+            href="/produits"
+            className="inline-flex min-h-[3.25rem] items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 text-lg font-medium tracking-tight text-gray-900 transition hover:border-gray-300 hover:bg-gray-50"
+          >
+            <Compass aria-hidden className="h-5 w-5 stroke-[1.75]" />
+            Voir les sites vitrines
+          </Link>
         </div>
-
-        <div className={`row-start-3 border-t ${line}`} />
-        <div className={`row-start-3 border-x border-t ${line}`} />
-        <div className={`row-start-3 border-t ${line}`} />
-      </section>
+      </HeroGrid>
 
       {/* Logos clients, juste sous le hero */}
       <section aria-label="Clients" className="mx-auto max-w-6xl px-4 pt-12 sm:px-8 sm:pt-16">

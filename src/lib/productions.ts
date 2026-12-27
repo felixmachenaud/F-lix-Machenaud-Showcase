@@ -1,5 +1,5 @@
 /**
- * Catalogue « Produits Web » : une source unique pour l’accueil et la page /produits.
+ * Catalogue : une source unique pour l’accueil, /produits (sites vitrines) et /applications-sur-mesure.
  */
 
 export type ProductionCategoryId = "vitrine" | "logiciel" | "conciergerie";
@@ -10,7 +10,7 @@ export type ProductionSite = {
   href: string;
 };
 
-/** Carte produit (accueil + /produits) */
+/** Carte produit (accueil, /produits et /applications-sur-mesure) */
 export type ProductionShowcase = {
   id: string;
   name: string;
@@ -131,11 +131,53 @@ export const vitrineShowcases: ProductionShowcase[] = [
   },
 ];
 
-export const logicielShowcases: ProductionShowcase[] = [
+/** Application de la page « Applications sur mesure ». */
+export type Application = ProductionShowcase & {
+  /** Métier, affiché après « WS. » */
+  trade: string;
+  /** Couleur du métier dans les titres */
+  color: string;
+  /** Bouton de la même couleur (voir LaunchButton) */
+  tone: "green" | "yellow";
+  gallery: { src: string; alt: string }[];
+};
+
+export const applications: Application[] = [
   {
-    id: "imbert-transport",
+    id: "ws-archi",
+    name: "WS.Archi",
+    trade: "Archi",
+    color: "#15803D",
+    tone: "green",
+    category: "logiciel",
+    tagline: "Tous vos projets d’architecte sous contrôle",
+    headlineLead: "Un ",
+    headlineItalic: "outil de pilotage de projets",
+    headlineTail: " pour l’architecte : de l’élaboration avant chantier à la coordination des entreprises.",
+    description:
+      "Comparateur de devis et classement fin des documents du projet dès l’avant-chantier. Puis la gestion des entreprises et du client : l’information n’est plus dispersée mais réunie, chaque entreprise retrouve ses consignes sans qu’il faille tout répéter, transmettre et vérifier.",
+    stats: [
+      { value: "Devis", label: "Comparateur" },
+      { value: "Dossiers", label: "Classement" },
+      { value: "Chantier", label: "Coordination" },
+    ],
+    imageSrc: "/images/ws-archi.jpg",
+    accentColor: "#2f9e5b",
+    gallery: [
+      { src: "/images/applications/ws-archi-accueil.webp", alt: "Accueil du projet avec menu et barre de recherche" },
+      { src: "/images/applications/ws-archi-devis.webp", alt: "Comparateur de devis par entreprise et par lot" },
+      { src: "/images/applications/ws-archi-demandes.webp", alt: "Historique des demandes du client et des entreprises" },
+      { src: "/images/applications/ws-archi-client.webp", alt: "Espace client : budget engagé et nouvelles du chantier" },
+      { src: "/images/applications/ws-archi-depot.jpg", alt: "Dépôt et classement des documents du projet" },
+    ],
+  },
+  {
+    id: "ws-transport",
+    name: "WS.Transport",
+    trade: "Transport",
+    color: "#EAB308",
+    tone: "yellow",
     tagline: "Le planning transport en quelques clics",
-    name: "Imbert Transport",
     href: "https://imbert-planning-68my-9bmgbme2z-felixmachenaud2-9491s-projects.vercel.app/",
     category: "logiciel",
     headlineLead: "Un logiciel ",
@@ -151,26 +193,12 @@ export const logicielShowcases: ProductionShowcase[] = [
     ],
     imageSrc: "/images/imbert_planning.png",
     accentColor: "#0f4c5c",
-  },
-  {
-    id: "walt-community",
-    tagline: "Le mentorat piloté depuis un seul espace",
-    name: "Walt Community",
-    href: "https://walt-community-poc.vercel.app",
-    category: "logiciel",
-    headlineLead: "Une application ",
-    headlineItalic: "de suivi mentorat",
-    headlineTail:
-      " pour l’association Walt : inscription des alternants et mentors, espaces dédiés et tableau de bord admin pour piloter l’accompagnement.",
-    description:
-      "Plateforme Next.js connectée à Supabase, conçue pour gérer jusqu’à 30 000 profils en base. Parcours séparés mentoré / mentor / équipe Walt, relations mentor ↔ mentoré, suivi des RDV et pastilles d’état — le tout synchronisé en temps réel côté serveur.",
-    stats: [
-      { value: "30k", label: "Profils en base" },
-      { value: "Supabase", label: "Base temps réel" },
-      { value: "3", label: "Espaces utilisateurs" },
+    gallery: [
+      { src: "/images/imbert_planning.png", alt: "Espace patron, page Planning" },
+      { src: "/images/applications/ws-transport-creer.jpg", alt: "Création du planning du lendemain" },
+      { src: "/images/applications/ws-transport-existant.jpg", alt: "Réutilisation d’un planning existant" },
+      { src: "/images/applications/ws-transport-recurrent.jpg", alt: "Plannings enregistrés et planning récurrent" },
     ],
-    imageSrc: "/images/walt_picture.jpeg",
-    accentColor: "#1a2350",
   },
 ];
 
@@ -277,24 +305,6 @@ export const toolShowcases: ProductionShowcase[] = [
     ],
   },
   {
-    id: "ws-archi",
-    name: "WS.ARCHI",
-    category: "logiciel",
-    tagline: "Tous vos projets d’architecte sous contrôle",
-    headlineLead: "Un ",
-    headlineItalic: "outil de pilotage de projets",
-    headlineTail: " pour l’architecte : de l’élaboration avant chantier à la coordination des entreprises.",
-    description:
-      "Comparateur de devis et classement fin des documents du projet dès l’avant-chantier. Puis la gestion des entreprises et du client : l’information n’est plus dispersée mais réunie, chaque entreprise retrouve ses consignes sans qu’il faille tout répéter, transmettre et vérifier.",
-    stats: [
-      { value: "Devis", label: "Comparateur" },
-      { value: "Dossiers", label: "Classement" },
-      { value: "Chantier", label: "Coordination" },
-    ],
-    imageSrc: "/images/ws-archi.jpg",
-    accentColor: "#2f9e5b",
-  },
-  {
     id: "production-rendus",
     name: "Atelier DLV · Production de rendus",
     category: "logiciel",
@@ -321,7 +331,7 @@ export const siteShowcases: ProductionShowcase[] = [
 ];
 
 export const softwareShowcases: ProductionShowcase[] = [
-  ...logicielShowcases,
+  ...applications,
   ...toolShowcases,
 ];
 
@@ -329,6 +339,12 @@ export const productionShowcases: ProductionShowcase[] = [
   ...siteShowcases,
   ...softwareShowcases,
 ];
+
+/** Fiche du produit sur le site ; absente pour les outils qui n’ont pas de page. */
+export function ficheHref(id: string): string | undefined {
+  if (applications.some((a) => a.id === id)) return `/applications-sur-mesure#${id}`;
+  if (siteShowcases.some((s) => s.id === id)) return `/produits#${id}`;
+}
 
 /** Liens externes uniquement : les projets sans URL publique n’apparaissent pas ici. */
 export const productionSites: ProductionSite[] = productionShowcases.flatMap(

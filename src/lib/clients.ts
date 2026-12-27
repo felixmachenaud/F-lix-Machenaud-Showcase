@@ -10,17 +10,22 @@ export const CLIENT_LOGOS = [
   { src: "/images/clients/transports-imbert.png", alt: "Transports Imbert" },
 ];
 
-/** Résultats réels tirés des fiches produits. */
-export const KEY_FIGURES = [
+/** Résultats réels ; `app` : concerne les applications, masqué sur la page des sites vitrines. */
+export const KEY_FIGURES: { value: string; label: string; client: string; app?: boolean }[] = [
   { value: "+70 %", label: "de réservations en ligne", client: "Les Komplices" },
   { value: "+25 %", label: "de trafic organique", client: "T3 Bastide Saint-Louis" },
-  { value: "30 000", label: "profils gérés en base", client: "Walt Community" },
+  { value: "30 000", label: "profils gérés en base", client: "Walt Community", app: true },
 ];
 
-export const FAQ = [
+export const FAQ: { q: string; a: string; app?: boolean }[] = [
   {
     q: "Combien coûte un site ?",
-    a: "Un site vitrine sur mesure démarre à 690 €. Les logiciels et outils métier sont chiffrés sur devis, selon ce qu’ils doivent faire.",
+    a: "Un site vitrine sur mesure démarre à 690 €.",
+  },
+  {
+    q: "Combien coûte une application ?",
+    a: "Les logiciels et outils métier sont chiffrés sur devis, selon ce qu’ils doivent faire.",
+    app: true,
   },
   {
     q: "En combien de temps mon site est-il en ligne ?",

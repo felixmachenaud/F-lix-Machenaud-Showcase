@@ -304,7 +304,10 @@ export function ArcGallery({
       el.height = Math.round(H * dpr);
       const phone = W < 640;
       const upright = !phone && W < 1024 && H > W;
-      const w = phone
+      // Sans titres, l'image occupe toute la hauteur : cadres 70 % plus grands (sur téléphone, limités par l'écran).
+      const w = !labels
+        ? Math.min(W * (phone || upright ? 0.92 : 0.61), 1020, H * 0.72 * ratio)
+        : phone
         ? Math.min(W * 0.8, 380)
         : upright
           ? Math.min(W * 0.64, 560)

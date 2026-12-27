@@ -4,8 +4,8 @@ import { Zap, type LucideIcon } from "lucide-react";
 type Props = {
   href?: string;
   label?: string;
-  /** violet : CTA principal ; yellow : CTA secondaire, même relief enfoncé au clic. */
-  tone?: "violet" | "yellow";
+  /** violet : CTA principal ; yellow : CTA secondaire ; green : WS.Archi. Même relief enfoncé au clic. */
+  tone?: "violet" | "yellow" | "green";
   icon?: LucideIcon;
   /** sm : version compacte pour le header. */
   size?: "md" | "sm";
@@ -21,6 +21,11 @@ const TONES = {
     glow: "bg-yellow-400/50",
     face: "bg-gradient-to-b from-yellow-200 via-yellow-300 to-yellow-400 text-violet-700 shadow-[0_0_0_1px_rgba(234,179,8,0.6),0_4px_0_#a16207,0_10px_15px_-3px_rgba(0,0,0,0.3)] active:shadow-[0_0_0_1px_rgba(234,179,8,0.6),0_2px_0_#a16207]",
     icon: "fill-violet-700/20",
+  },
+  green: {
+    glow: "bg-green-600/40",
+    face: "bg-gradient-to-b from-green-600 via-green-700 to-green-800 text-white shadow-[0_0_0_1px_rgba(22,163,74,0.5),0_4px_0_#14532d,0_10px_15px_-3px_rgba(0,0,0,0.4)] active:shadow-[0_0_0_1px_rgba(22,163,74,0.5),0_2px_0_#14532d]",
+    icon: "fill-white/20",
   },
 };
 

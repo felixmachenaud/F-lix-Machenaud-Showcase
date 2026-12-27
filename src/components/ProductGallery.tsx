@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
-import type { ProductionShowcase } from "@/lib/productions";
+import { ficheHref, type ProductionShowcase } from "@/lib/productions";
 
 const SKEW = 22;
 /** Durée d'un tour complet de la file au rythme de croisière */
@@ -208,6 +208,7 @@ export function ProductGallery({ products }: { products: ProductionShowcase[] })
 
 function ExpandedProduct({ opened, reduce, onClose }: { opened: Opened; reduce: boolean; onClose: () => void }) {
   const { product, from } = opened;
+  const fiche = ficheHref(product.id);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const [target, setTarget] = useState(() => targetBox());
@@ -272,9 +273,11 @@ function ExpandedProduct({ opened, reduce, onClose }: { opened: Opened; reduce: 
             <p className="text-lg font-semibold tracking-tight text-gray-900">{product.name}</p>
             <p className="text-sm text-gray-600">{product.tagline}</p>
           </div>
-          <Link href={`/produits#${product.id}`} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-50">
-            Voir la fiche
-          </Link>
+          {fiche && (
+            <Link href={fiche} className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-50">
+              Voir la fiche
+            </Link>
+          )}
           {product.href && (
             <Link
               href={product.href}

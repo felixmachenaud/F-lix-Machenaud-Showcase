@@ -18,7 +18,8 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: "Pages",
     links: [
       { href: "/", label: "Accueil" },
-      { href: "/produits", label: "Produits Web" },
+      { href: "/produits", label: "Sites vitrines" },
+      { href: "/applications-sur-mesure", label: "Applications sur mesure" },
       { href: "/services", label: "Services" },
       { href: "/pricing", label: "Tarifs" },
       { href: "/a-propos", label: "À propos" },
@@ -28,10 +29,10 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Produits",
     links: [
-      { href: "/produits#sites", label: "Sites vitrine" },
+      { href: "/produits#sites", label: "Sites vitrines" },
       { href: "/produits#t3-bastide-st-louis", label: "Conciergeries & L.C.D" },
-      { href: "/produits#logiciels", label: "Logiciels métier" },
-      { href: "/produits#ws-archi", label: "Architectes d’intérieur" },
+      { href: "/applications-sur-mesure#ws-archi", label: "WS.Archi" },
+      { href: "/applications-sur-mesure#ws-transport", label: "WS.Transport" },
     ],
   },
   {
