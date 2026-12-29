@@ -227,6 +227,7 @@ export function ArcGallery({
     });
     const textures = items.map(() => gl.createTexture()!);
     const photos = items.map(() => gl.createTexture()!);
+    const ready = items.map(() => false);
     let disposed = false;
     const upload = (i: number) => {
       const img = pictures[i];
@@ -235,6 +236,7 @@ export function ArcGallery({
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       gl.generateMipmap(gl.TEXTURE_2D);
+      ready[i] = true;
       gl.texParameteri(
         gl.TEXTURE_2D,
         gl.TEXTURE_MIN_FILTER,
@@ -427,7 +429,7 @@ export function ArcGallery({
         if (Math.abs(x) > W / 2 + size.w) continue;
         const t = clamp((since - 0.15 - ((x + W / 2) / W) * 0.45) / 1.1);
         const rv = 1 - (1 - t) ** 3;
-        if (rv <= 0) continue;
+        if (rv <= 0 || !ready[i]) continue;
         gl.uniform1f(U.reveal, rv);
         gl.uniform1f(
           U.par,
@@ -520,9 +522,11 @@ export function ArcGallery({
       img.addEventListener("load", fn);
       return fn;
     });
+    // Seuls le panneau central et ses voisins sont attendus ; les autres apparaissent dès qu’ils sont chargés.
+    const first = pictures.filter((_, i) => i <= 1 || i === n - 1);
     Promise.all([
       document.fonts.ready,
-      ...pictures.map((img) => img.decode().catch(() => undefined)),
+      ...first.map((img) => img.decode().catch(() => undefined)),
     ]).then(() => {
       if (disposed) return;
       paintAll();
