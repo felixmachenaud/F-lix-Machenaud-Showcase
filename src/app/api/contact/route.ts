@@ -8,6 +8,21 @@ const MAX_EMAIL = 254;
 /** Corps JSON maximum accepté (nom + e-mail + message + marge). */
 const MAX_BODY_BYTES = 32_000;
 
+/** Envois acceptés par adresse IP sur la fenêtre. */
+const MAX_SENDS = 5;
+const WINDOW_MS = 10 * 60_000;
+// shortcut: compteur en mémoire, propre à chaque instance serveur ; passer au pare-feu Vercel en cas d’abus réel.
+const sends = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  if (sends.size > 1000) sends.clear();
+  const recent = (sends.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_SENDS) return true;
+  sends.set(ip, [...recent, now]);
+  return false;
+}
+
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
@@ -72,6 +87,14 @@ export async function POST(request: Request) {
   }
   if (!message || message.length > MAX_MESSAGE) {
     return NextResponse.json({ error: "Message invalide." }, { status: 400 });
+  }
+
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "inconnue";
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { error: "Trop de messages envoyés. Réessayez dans quelques minutes." },
+      { status: 429 }
+    );
   }
 
   const apiKey = process.env.RESEND_API_KEY?.trim();

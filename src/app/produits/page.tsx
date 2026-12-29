@@ -3,6 +3,7 @@ import { ProductArc } from "@/components/ProductArc";
 import { FaqList } from "@/components/ProofBlocks";
 import { TopoGridBackground } from "@/components/TopoGridBackground";
 import LaunchButton from "@/components/ui/launch-button";
+import { WorkToolsLogoRibbon } from "@/components/WorkToolsLogoRibbon";
 import { FAQ } from "@/lib/clients";
 import { siteShowcases } from "@/lib/productions";
 
@@ -14,7 +15,7 @@ export const metadata = {
 
 /**
  * Structure d’après docs/contexte/etude-marketing-100-sites.md (§ 8 « Anatomie ») :
- * hero (rendez-vous + maquette gratuite) → sites → déroulé → FAQ → CTA final. Rendez-vous = bouton principal (vente B2B : parler à un expert).
+ * hero (rendez-vous + maquette gratuite) → sites → outils → déroulé → FAQ → CTA final. Rendez-vous = bouton principal (vente B2B : parler à un expert).
  */
 const MAQUETTE = { href: "/contact", label: "Recevoir ma maquette gratuite", icon: PenLine };
 
@@ -53,8 +54,13 @@ export default function ProduitsPage() {
         <ProductArc products={siteShowcases} label="Sites vitrines" />
       </section>
 
+      {/* Le bandeau a déjà ses marges internes : 8 à 10 rem d’air de chaque côté au total */}
+      <div className="my-16">
+        <WorkToolsLogoRibbon />
+      </div>
+
       {/* Déroulé : lève la peur de l’engagement */}
-      <section aria-labelledby="deroule-title" className="mt-20 sm:mt-28">
+      <section aria-labelledby="deroule-title">
         <h2 id="deroule-title" className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
           Comment ça se passe
         </h2>

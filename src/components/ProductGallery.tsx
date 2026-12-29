@@ -15,6 +15,10 @@ const LOOP_SECONDS = 70;
 const BOOST_SCROLL_BUDGET = 240;
 /** Pixels de glissement ajoutés par pixel scrollé pendant ce budget */
 const BOOST_FACTOR = 3;
+/** Vitesse d'amortissement de l'élan (1/s) */
+const DAMPING = 5;
+/** Pixels à parcourir avant qu'un appui devienne un glissement plutôt qu'un clic */
+const DRAG_THRESHOLD = 6;
 
 type Opened = {
   product: ProductionShowcase;
@@ -27,7 +31,7 @@ type Opened = {
 /**
  * Captures inclinées en éventail (réf. « product galery » fournie par Félix) qui défilent lentement.
  * Hors de l'encadré crème, chaque carte n'est qu'un schéma au trait ; elle devient la vraie capture en y entrant.
- * Survol : le défilement s'arrête, la carte survolée s'éclaircit et se lève d'1 cm, les autres se floutent. Clic : la carte se déploie au premier plan.
+ * Glisser ou défiler à l'horizontale fait avancer la file. Survol : le défilement s'arrête, la carte survolée s'éclaircit et se lève d'1 cm, les autres se floutent. Clic : la carte se déploie au premier plan.
  */
 const noopSubscribe = () => () => {};
 
@@ -58,12 +62,17 @@ export function ProductGallery({ products }: { products: ProductionShowcase[] })
     paused.current = !!opened;
   }, [opened]);
   const hovering = useRef(false);
+  const hostRef = useRef<HTMLDivElement>(null);
+  /** Le dernier appui était un glissement : le clic qui suit n'ouvre pas la carte. */
+  const dragged = useRef(false);
 
-  // Défilement continu + coup d'accélérateur piloté par les premiers crans de scroll en arrivant sur la galerie.
+  // Défilement continu, accéléré par les premiers crans de scroll en arrivant ; on le pilote aussi à la main
+  // (molette ou pavé tactile à l'horizontale, glisser à la souris ou au doigt), avec élan.
   useEffect(() => {
-    const ul = trackRefs.current[0];
+    const host = hostRef.current;
     const tracks = trackRefs.current;
-    if (!ul || reduce) return;
+    const ul = tracks[0];
+    if (!host || !ul) return;
     let period = 0;
     const measure = () => {
       const a = ul.children[0] as HTMLElement | undefined;
@@ -71,50 +80,107 @@ export function ProductGallery({ products }: { products: ProductionShowcase[] })
       period = a && b ? b.offsetLeft - a.offsetLeft : 0;
     };
     measure();
-    window.addEventListener("resize", measure);
 
     let x = 0;
-    let boost = 0;
+    let boost = 0; // pixels restant à parcourir vers la gauche, amortis
     let budget = BOOST_SCROLL_BUDGET;
     let lastY = window.scrollY;
-    let last = performance.now();
+    let last = 0;
     let raf = 0;
+    let visible = false;
+    let drag: { id: number; startX: number; x: number; t: number; v: number } | null = null;
 
     const onScroll = () => {
       const dy = window.scrollY - lastY;
       lastY = window.scrollY;
-      const r = ul.getBoundingClientRect();
-      if (r.top > window.innerHeight || r.bottom < 0) {
-        budget = BOOST_SCROLL_BUDGET; // hors écran : l'accélération se recharge
-        return;
-      }
-      if (dy > 0 && budget > 0) {
+      if (visible && !reduce && dy > 0 && budget > 0) {
         const used = Math.min(dy, budget);
         budget -= used;
         boost += used * BOOST_FACTOR;
       }
     };
 
+    const onWheel = (e: WheelEvent) => {
+      // Maj + molette compte comme horizontal ; la molette verticale garde le défilement de la page.
+      const delta = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+      if (!delta || (!e.shiftKey && Math.abs(delta) <= Math.abs(e.deltaY))) return;
+      e.preventDefault(); // évite aussi le « page précédente » du navigateur
+      boost += e.deltaMode === 1 ? delta * 16 : delta;
+    };
+
+    const onDown = (e: PointerEvent) => {
+      dragged.current = false;
+      if (e.button !== 0 || !e.isPrimary) return;
+      boost = 0;
+      drag = { id: e.pointerId, startX: e.clientX, x: e.clientX, t: e.timeStamp, v: 0 };
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!dragged.current) {
+        if (Math.abs(e.clientX - drag.startX) < DRAG_THRESHOLD) return;
+        dragged.current = true;
+        host.setPointerCapture(e.pointerId);
+      }
+      const dx = e.clientX - drag.x;
+      const dt = Math.max(1, e.timeStamp - drag.t) / 1000;
+      x += dx;
+      drag.v = drag.v * 0.6 + (dx / dt) * 0.4;
+      drag.x = e.clientX;
+      drag.t = e.timeStamp;
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      // Élan au lâcher, sauf si le pointeur s'était arrêté avant
+      if (dragged.current && !reduce && e.timeStamp - drag.t < 80) boost = -drag.v / DAMPING;
+      drag = null;
+    };
+
     const frame = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
       if (period > 0) {
-        const step = boost * (1 - Math.exp(-dt * 5)); // l'élan retombe en douceur
+        const step = reduce ? boost : boost * (1 - Math.exp(-dt * DAMPING)); // l'élan retombe en douceur
         boost -= step;
-        const base = paused.current || hovering.current ? 0 : (period / LOOP_SECONDS) * dt;
-        x = (x - base - step) % period;
+        const still = reduce || drag || paused.current || hovering.current;
+        x = (x - (still ? 0 : (period / LOOP_SECONDS) * dt) - step) % period;
         if (x > 0) x -= period;
         // Les deux couches (schémas et captures) bougent d'un seul bloc
         for (const t of tracks) if (t) t.style.transform = `translate3d(${x}px,0,0)`;
       }
       raf = requestAnimationFrame(frame);
     };
-    raf = requestAnimationFrame(frame);
+
+    // Hors écran : tout s'arrête et l'accélération se recharge.
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (visible) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      } else {
+        budget = BOOST_SCROLL_BUDGET;
+        boost = 0;
+      }
+    });
+    io.observe(host);
+
+    window.addEventListener("resize", measure);
     window.addEventListener("scroll", onScroll, { passive: true });
+    host.addEventListener("wheel", onWheel, { passive: false });
+    host.addEventListener("pointerdown", onDown);
+    host.addEventListener("pointermove", onMove);
+    host.addEventListener("pointerup", onUp);
+    host.addEventListener("pointercancel", onUp);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
       window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", onScroll);
+      host.removeEventListener("wheel", onWheel);
+      host.removeEventListener("pointerdown", onDown);
+      host.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointerup", onUp);
+      host.removeEventListener("pointercancel", onUp);
     };
   }, [reduce, shots.length]);
 
@@ -171,7 +237,13 @@ export function ProductGallery({ products }: { products: ProductionShowcase[] })
   return (
     <>
       <div
-        className="relative mt-8 overflow-hidden py-24 sm:mt-12 sm:py-36"
+        ref={hostRef}
+        className="relative mt-8 cursor-grab touch-pan-y select-none overflow-hidden py-24 active:cursor-grabbing sm:mt-12 sm:py-36"
+        onDragStart={(e) => e.preventDefault()}
+        onClickCapture={(e) => {
+          // detail 0 = clavier : toujours accepté
+          if (dragged.current && e.detail !== 0) e.stopPropagation();
+        }}
         onMouseEnter={() => (hovering.current = true)}
         onMouseLeave={() => (hovering.current = false)}
       >
