@@ -71,6 +71,9 @@ export function LandingHome() {
           </h2>
         </div>
         <ProductGallery products={productionShowcases} />
+        <div className="mt-10 flex justify-center px-4">
+          <LaunchButton href="/produits" label="Voir toutes les vitrines" icon={Compass} />
+        </div>
       </section>
 
       {/* FAQ : lever les dernières objections */}

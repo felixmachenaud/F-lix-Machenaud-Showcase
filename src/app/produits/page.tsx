@@ -28,7 +28,7 @@ const steps = [
 export default function ProduitsPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
-      {/* Hero : titre court, pour qui, bouton principal + secondaire, micro-réassurance */}
+      {/* Hero : titre court, bouton principal + secondaire, micro-réassurance */}
       <header className="relative text-center">
         {/* Quadrillage : du haut de la page (sous le header) jusqu’au haut des sites encadrés, où il se fond dans le blanc */}
         <TopoGridBackground className="-bottom-16 -top-32 left-[calc(50%-50vw)] -z-10 w-screen sm:-bottom-[calc(0.5rem+min(9svh,84px))] sm:-top-40" />
@@ -36,10 +36,6 @@ export default function ProduitsPage() {
           <span className="sm:whitespace-nowrap">Votre site vitrine,</span>{" "}
           <span className="block font-extrabold">sur mesure</span>
         </h1>
-        <p className="mx-auto mt-5 max-w-xl text-pretty text-lg text-gray-600">
-          Des sites web pour les conciergeries, les architectes d’intérieur, les
-          commerces et les PME.
-        </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <LaunchButton label="Prendre rendez-vous" />
           <LaunchButton tone="yellow" {...MAQUETTE} />
