@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { ArcGallery, type ArcGalleryApi } from "@/components/ui/arc-gallery";
@@ -26,7 +27,8 @@ export function ProductArc({ products, label }: { products: ProductionShowcase[]
   const items = useMemo(
     () =>
       products.map((p) => ({
-        image: p.imageSrc ?? FALLBACK_IMAGE,
+        // Version redimensionnée et compressée par Next (2 × 960 px)
+        image: getImageProps({ src: p.imageSrc ?? FALLBACK_IMAGE, alt: "", width: 960, height: 649 }).props.src,
         title: p.name,
         caption: p.tagline,
         href: p.href,
@@ -73,7 +75,7 @@ export function ProductArc({ products, label }: { products: ProductionShowcase[]
           </div>
         </div>
 
-        <article aria-live="polite" className="mt-6 rounded-3xl border border-gray-200 bg-white/90 p-6 backdrop-blur sm:p-8">
+        <article aria-live="polite" className="mt-6 rounded-3xl border border-gray-200 bg-white p-6 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] sm:p-8">
           <p className="text-[13px] font-medium text-violet-700">
             {CATEGORY_LABEL[p.category]} · {active + 1} / {products.length}
           </p>

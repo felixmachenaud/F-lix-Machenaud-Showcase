@@ -10,13 +10,14 @@ export const CLIENT_LOGOS = [
   { src: "/images/clients/transports-imbert.png", alt: "Transports Imbert" },
 ];
 
-/** Résultats réels ; `app` : concerne les applications, masqué sur la page des sites vitrines. */
-export const KEY_FIGURES: { value: string; label: string; client: string; app?: boolean }[] = [
+/** Résultats réels. */
+export const KEY_FIGURES = [
   { value: "+70 %", label: "de réservations en ligne", client: "Les Komplices" },
   { value: "+25 %", label: "de trafic organique", client: "T3 Bastide Saint-Louis" },
-  { value: "30 000", label: "profils gérés en base", client: "Walt Community", app: true },
+  { value: "30 000", label: "profils gérés en base", client: "Walt Community" },
 ];
 
+/** `app` : concerne les applications, masqué sur la page des sites vitrines. */
 export const FAQ: { q: string; a: string; app?: boolean }[] = [
   {
     q: "Combien coûte un site ?",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 
 const CELL = 32; // taille d'une case du quadrillage (px)
 const STEP = 8; // pas d'échantillonnage le long d'une ligne
@@ -18,8 +19,8 @@ function height(x: number, y: number, t: number) {
   );
 }
 
-/** Quadrillage violet déformé comme une carte de relief, animé en douceur. */
-export function TopoGridBackground() {
+/** Quadrillage violet déformé comme une carte de relief, animé en douceur, fondu vers le bas. `className` : position et taille. */
+export function TopoGridBackground({ className }: { className: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -35,8 +36,8 @@ export function TopoGridBackground() {
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -88,20 +89,31 @@ export function TopoGridBackground() {
       draw(now / 1000);
     };
 
-    resize();
-    draw(0);
-    const onResize = () => {
+    const ro = new ResizeObserver(() => {
       resize();
       draw(last / 1000);
-    };
-    window.addEventListener("resize", onResize);
-    if (!still) raf = requestAnimationFrame(loop);
+    });
+    ro.observe(canvas);
+    // Hors écran, l’animation s’arrête.
+    const io = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (entry.isIntersecting && !still) raf = requestAnimationFrame(loop);
+    });
+    io.observe(canvas);
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", onResize);
+      ro.disconnect();
+      io.disconnect();
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className="absolute inset-0 h-full w-full" />;
+  return (
+    <div
+      aria-hidden
+      className={cn("pointer-events-none absolute [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]", className)}
+    >
+      <canvas ref={ref} className="h-full w-full" />
+    </div>
+  );
 }

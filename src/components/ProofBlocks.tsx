@@ -1,11 +1,11 @@
 import { Plus } from "lucide-react";
 import { FAQ, KEY_FIGURES } from "@/lib/clients";
 
-/** Chiffres clés réels (accueil, produits). */
-export function KeyFigures({ figures = KEY_FIGURES }) {
+/** Chiffres clés réels (accueil). */
+export function KeyFigures() {
   return (
     <dl className="grid border-y border-gray-200 sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-gray-200">
-      {figures.map((f) => (
+      {KEY_FIGURES.map((f) => (
         <div key={f.client} className="border-b border-gray-200 px-6 py-8 text-center last:border-b-0 sm:border-b-0">
           <dd className="text-4xl font-bold tabular-nums tracking-tight text-gray-900 sm:text-5xl">{f.value}</dd>
           <dt className="mt-2 text-gray-600">

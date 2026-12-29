@@ -1,8 +1,9 @@
 import { PenLine } from "lucide-react";
 import { ProductArc } from "@/components/ProductArc";
-import { FaqList, KeyFigures } from "@/components/ProofBlocks";
+import { FaqList } from "@/components/ProofBlocks";
+import { TopoGridBackground } from "@/components/TopoGridBackground";
 import LaunchButton from "@/components/ui/launch-button";
-import { FAQ, KEY_FIGURES } from "@/lib/clients";
+import { FAQ } from "@/lib/clients";
 import { siteShowcases } from "@/lib/productions";
 
 export const metadata = {
@@ -13,7 +14,7 @@ export const metadata = {
 
 /**
  * Structure d’après docs/contexte/etude-marketing-100-sites.md (§ 8 « Anatomie ») :
- * hero (rendez-vous + maquette gratuite) → preuve → sites → déroulé → FAQ → CTA final. Rendez-vous = bouton principal (vente B2B : parler à un expert).
+ * hero (rendez-vous + maquette gratuite) → sites → déroulé → FAQ → CTA final. Rendez-vous = bouton principal (vente B2B : parler à un expert).
  */
 const MAQUETTE = { href: "/contact", label: "Recevoir ma maquette gratuite", icon: PenLine };
 
@@ -27,7 +28,9 @@ export default function ProduitsPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
       {/* Hero : titre court, pour qui, bouton principal + secondaire, micro-réassurance */}
-      <header className="mx-auto text-center">
+      <header className="relative text-center">
+        {/* Quadrillage : du haut de la page (sous le header) jusqu’au haut des sites encadrés, où il se fond dans le blanc */}
+        <TopoGridBackground className="-bottom-16 -top-32 left-[calc(50%-50vw)] -z-10 w-screen sm:-bottom-[calc(0.5rem+min(9svh,84px))] sm:-top-40" />
         <h1 className="text-balance text-5xl font-semibold leading-[1.05] tracking-[-0.035em] text-gray-900 sm:text-[min(5.4vw,4.75rem)]">
           <span className="sm:whitespace-nowrap">Votre site vitrine,</span>{" "}
           <span className="block font-extrabold">sur mesure</span>
@@ -42,20 +45,11 @@ export default function ProduitsPage() {
         </div>
       </header>
 
-      {/* Preuve : chiffres réels */}
-      <section aria-label="Résultats obtenus" className="mt-16">
-        <KeyFigures figures={KEY_FIGURES.filter((f) => !f.app)} />
-      </section>
-
-      <section id="sites" aria-labelledby="sites-title" className="mt-20 scroll-mt-32 sm:mt-28">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <h2 id="sites-title" className="max-w-3xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-gray-900 sm:text-6xl">
-            Des sites qui transforment vos visiteurs en demandes
-          </h2>
-          <div className="shrink-0">
-            <LaunchButton tone="yellow" {...MAQUETTE} />
-          </div>
-        </div>
+      {/* Réalisations, directement sous le hero */}
+      <section id="sites" aria-labelledby="sites-title" className="mt-6 scroll-mt-32 sm:mt-2">
+        <h2 id="sites-title" className="sr-only">
+          Sites réalisés
+        </h2>
         <ProductArc products={siteShowcases} label="Sites vitrines" />
       </section>
 
@@ -66,7 +60,7 @@ export default function ProduitsPage() {
         </h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {steps.map((step, i) => (
-            <li key={step.title} className="rounded-2xl border border-gray-200 bg-white/80 p-7 backdrop-blur">
+            <li key={step.title} className="rounded-2xl border border-gray-200 bg-white p-7 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)]">
               <span className="text-sm font-semibold text-violet-700">Étape {i + 1}</span>
               <p className="mt-2 text-xl font-semibold tracking-tight text-gray-900">{step.title}</p>
               <p className="mt-2 text-gray-600">{step.text}</p>
@@ -83,7 +77,7 @@ export default function ProduitsPage() {
       </section>
 
       {/* CTA final : la même paire de boutons qu’en haut */}
-      <section className="mt-20 rounded-3xl border border-gray-200 bg-white/85 px-6 py-14 text-center backdrop-blur sm:mt-28">
+      <section className="mt-20 rounded-3xl border border-gray-200 bg-white px-6 py-14 text-center shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] sm:mt-28">
         <h2 className="text-balance text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
           Prêt à voir votre projet prendre forme ?
         </h2>
