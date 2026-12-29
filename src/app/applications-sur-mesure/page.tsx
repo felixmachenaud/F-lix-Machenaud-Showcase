@@ -4,7 +4,6 @@ import { HeroGrid } from "@/components/ui/hero-grid";
 import { InfiniteSlider } from "@/components/ui/infinite-slider";
 import LaunchButton from "@/components/ui/launch-button";
 import { RotatingTrade } from "@/components/ui/rotating-trade";
-import { WorkToolsLogoRibbon } from "@/components/WorkToolsLogoRibbon";
 import { applications, type Application } from "@/lib/productions";
 
 export const metadata = {
@@ -91,8 +90,6 @@ export default function ApplicationsPage() {
       {applications.map((app) => (
         <ApplicationSection key={app.id} app={app} />
       ))}
-
-      <WorkToolsLogoRibbon />
     </main>
   );
 }
